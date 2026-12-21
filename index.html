@@ -4,295 +4,618 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آدُر پارت | ADOR PART</title>
-<meta name="description" content="آدُر پارت، مجموعه فعال در زمینه قطعات خودرو و تأمین محصولات خودرویی">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+<meta name="theme-color" content="#102d32">
+<meta name="description" content="آدُر پارت؛ مجموعه فعال در حوزه تأمین، بازرگانی و توسعه قطعات خودرو.">
+<title>آدُر پارت | فراتر از یک صنعت</title>
 
-:root {
-  --teal:#079b98;
-  --dark:#102d32;
-  --orange:#f28b32;
-  --light:#f5f8f7;
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --teal:#079b98;
+ --dark:#102d32;
+ --dark2:#183e43;
+ --orange:#f28b32;
+ --light:#f5f8f7;
+ --white:#fff;
+ --muted:#758487;
+ --border:#e6eceb;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-  font-family:'Vazirmatn',Tahoma,sans-serif;
-  color:var(--dark);
-  background:white;
-  line-height:1.9;
+ font-family:'Vazirmatn',sans-serif;
+ background:var(--white);
+ color:var(--dark);
+ line-height:1.9;
+ overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-.container{width:min(1150px,90%);margin:auto}
+button,input,textarea{font-family:inherit}
+.container{width:min(1160px,91%);margin:auto}
+.section{padding:100px 0}
+.section-head{margin-bottom:45px}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:10px;
+ color:var(--teal);font-size:12px;font-weight:800;
+ letter-spacing:1px;margin-bottom:12px
+}
+.eyebrow:before{
+ content:"";width:27px;height:2px;background:var(--orange)
+}
+.section-title{
+ font-size:clamp(27px,4vw,42px);
+ font-weight:900;line-height:1.5
+}
+.section-desc{color:var(--muted);max-width:620px;margin-top:12px;font-size:14px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:10px;padding:13px 24px;border-radius:7px;
+ font-size:13px;font-weight:800;transition:.3s;
+ cursor:pointer;border:0
+}
+.btn-primary{background:var(--orange);color:white}
+.btn-primary:hover{background:#db7520;transform:translateY(-3px)}
+.btn-outline{border:1px solid rgba(255,255,255,.4);color:white}
+.btn-outline:hover{background:white;color:var(--dark)}
+/* HEADER */
 header{
-  background:white;
-  border-bottom:1px solid #e8eeee;
-  position:sticky;top:0;z-index:10;
+ position:sticky;top:0;z-index:1000;
+ background:rgba(255,255,255,.96);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border)
 }
 .nav{
-  min-height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+ min-height:82px;display:flex;align-items:center;
+ justify-content:space-between;gap:25px
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--teal)}
-.logo small{display:block;font-size:10px;letter-spacing:5px;color:#89999a;text-align:center}
-nav{display:flex;gap:25px;font-size:13px;font-weight:600}
-nav a:hover{color:var(--teal)}
-.contact-btn{
-  background:var(--teal);color:white;
-  padding:10px 19px;border-radius:7px;
-  font-size:13px;font-weight:700;
+.logo{display:flex;align-items:center;gap:11px}
+.logo-symbol{
+ width:44px;height:44px;border-radius:10px;
+ display:grid;place-items:center;
+ background:var(--dark);color:var(--teal);
+ font-size:23px;font-weight:900;
+ border-bottom:4px solid var(--orange)
 }
+.logo-name{font-weight:900;font-size:19px;line-height:1.3}
+.logo-name small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:12px;font-weight:700;color:#45575a;transition:.2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-contact{font-size:12px;font-weight:800;color:var(--teal)}
+.menu-btn{display:none;background:none;border:0;font-size:25px;color:var(--dark);cursor:pointer}
+/* HERO */
 .hero{
-  background:linear-gradient(115deg,#102d32 0%,#15545a 65%,#087e7c 100%);
-  color:white;padding:105px 0 100px;
-  position:relative;overflow:hidden;
+ min-height:650px;position:relative;overflow:hidden;
+ display:flex;align-items:center;
+ background:linear-gradient(90deg,rgba(9,33,37,.97),rgba(9,40,44,.84)),
+ url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=2000&q=85') center/cover;
+ color:white
 }
 .hero:after{
-  content:"ADOR";position:absolute;
-  left:-25px;bottom:-105px;
-  font-size:260px;font-weight:900;
-  color:rgba(255,255,255,.035);
-  direction:ltr;pointer-events:none;
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(0deg,rgba(7,155,152,.12),transparent 45%)
 }
-.hero-content{position:relative;z-index:1;max-width:680px}
-.eyebrow{color:#ffad60;font-size:13px;font-weight:700;margin-bottom:20px}
-.hero h1{font-size:clamp(35px,6vw,65px);line-height:1.5;font-weight:900}
-.hero h1 span{color:#ff9b43}
-.hero p{color:#d5e5e3;margin:20px 0 30px;max-width:560px;font-size:15px}
-.hero-links{display:flex;gap:12px;flex-wrap:wrap}
-.btn{
-  display:inline-block;padding:12px 23px;
-  border-radius:7px;font-size:13px;font-weight:700;
+.hero-content{position:relative;z-index:2;padding:100px 0;max-width:750px}
+.hero-label{
+ display:inline-flex;align-items:center;gap:9px;
+ color:#a5e3df;font-size:12px;font-weight:700;
+ border:1px solid rgba(165,227,223,.3);
+ padding:8px 14px;border-radius:30px;margin-bottom:25px
 }
-.btn-orange{background:var(--orange);color:white}
-.btn-outline{border:1px solid #9dbbb9;color:white}
-.section{padding:85px 0}
-.section-title{text-align:center;margin-bottom:42px}
-.section-title span{color:var(--orange);font-size:12px;font-weight:800}
-.section-title h2{font-size:30px;font-weight:900;margin-top:8px}
-.section-title p{color:#7d9090;font-size:13px;margin-top:8px}
-.about-grid{
-  display:grid;grid-template-columns:1.1fr .9fr;
-  gap:45px;align-items:center;
+.hero-label span{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.hero h1{font-size:clamp(38px,6.5vw,75px);font-weight:900;line-height:1.35}
+.hero h1 strong{color:var(--teal)}
+.hero h2{font-size:clamp(17px,2.4vw,25px);color:var(--orange);margin-top:12px}
+.hero p{color:#c6d6d5;font-size:14px;max-width:570px;margin:20px 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-mark{
+ position:absolute;left:5%;bottom:55px;
+ font-size:clamp(65px,12vw,150px);
+ font-weight:900;color:rgba(255,255,255,.045);
+ letter-spacing:5px;direction:ltr;pointer-events:none
 }
-.about-text h2{font-size:30px;line-height:1.7;margin-bottom:15px}
-.about-text h2 span{color:var(--teal)}
-.about-text p{font-size:14px;color:#718181;margin-bottom:20px}
-.about-visual{
-  min-height:300px;border-radius:15px;
-  background:linear-gradient(135deg,#dff3ef,#f9e8d8);
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:25px;
+/* TRUST STRIP */
+.trust-strip{background:var(--dark);color:white}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:28px 20px;text-align:center;border-left:1px solid rgba(255,255,255,.1)}
+.trust-item:last-child{border:0}
+.trust-item strong{display:block;font-size:15px;color:var(--teal)}
+.trust-item span{font-size:11px;color:#b9c9c8}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-visual{position:relative;min-height:390px}
+.about-visual img{width:100%;height:390px;object-fit:cover;border-radius:12px}
+.about-tag{
+ position:absolute;bottom:-20px;right:-20px;
+ background:var(--orange);color:white;
+ padding:20px 25px;border-radius:9px;font-weight:900;
+ box-shadow:0 12px 30px rgba(0,0,0,.12)
 }
-.about-visual strong{font-size:58px;color:var(--teal);display:block;direction:ltr}
-.about-visual small{font-weight:700;color:#476365;letter-spacing:4px}
-.products{background:var(--light)}
-.product-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+.about-text p{color:var(--muted);font-size:14px;margin:17px 0}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.about-point{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700}
+.about-point i{width:28px;height:28px;border-radius:7px;background:#e8f6f5;color:var(--teal);display:grid;place-items:center;font-style:normal}
+/* BUSINESS */
+.business-section{background:var(--light)}
+.business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.business-card{
+ background:white;border:1px solid var(--border);
+ border-radius:12px;overflow:hidden;transition:.3s
 }
-.product{
-  background:white;padding:28px 23px;
-  border:1px solid #e9eeee;border-radius:12px;
-  transition:.2s;
+.business-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px rgba(16,45,50,.09)}
+.business-card img{width:100%;height:205px;object-fit:cover;display:block}
+.business-body{padding:23px}
+.card-number{color:var(--orange);font-size:11px;font-weight:900;direction:ltr}
+.business-body h3{font-size:18px;margin:8px 0}
+.business-body p{font-size:12px;color:var(--muted);min-height:55px}
+.card-link{display:inline-block;margin-top:17px;color:var(--teal);font-size:12px;font-weight:900}
+/* BRANDS */
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.brand-card{
+ min-height:205px;padding:30px;border:1px solid var(--border);
+ border-radius:12px;display:flex;flex-direction:column;
+ justify-content:space-between;transition:.3s
 }
-.product:hover{transform:translateY(-5px);border-color:var(--teal)}
-.product-number{color:var(--orange);font-size:12px;font-weight:900}
-.product h3{font-size:19px;margin:12px 0 7px}
-.product p{font-size:13px;color:#788888}
-.brand-strip{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:15px;margin-top:35px
+.brand-card:hover{border-color:var(--teal);background:#f8fcfb}
+.brand-card .brand-en{font-size:11px;color:var(--teal);font-weight:900;direction:ltr;text-align:right}
+.brand-card h3{font-size:25px;font-weight:900}
+.brand-card p{font-size:12px;color:var(--muted)}
+/* FEATURE */
+.feature{
+ background:var(--dark);color:white;overflow:hidden;position:relative
 }
-.brand{
-  padding:23px;border:1px solid #e8eeee;
-  border-radius:10px;text-align:center;
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}
+.feature h2{font-size:clamp(28px,4vw,43px);font-weight:900;line-height:1.5}
+.feature h2 span{color:var(--orange)}
+.feature p{font-size:13px;color:#c1d0cf;margin:18px 0 25px}
+.feature-image img{width:100%;height:330px;object-fit:cover;border-radius:12px}
+/* PRODUCTS */
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product-card{padding:24px;border:1px solid var(--border);border-radius:10px}
+.product-icon{width:45px;height:45px;border-radius:9px;background:#e9f6f5;color:var(--teal);display:grid;place-items:center;font-size:22px}
+.product-card h3{font-size:16px;margin:13px 0 5px}
+.product-card p{font-size:12px;color:var(--muted)}
+/* PARTNERSHIP */
+.partner{
+ padding:75px 0;background:linear-gradient(110deg,#087d7b,var(--dark));
+ color:white
 }
-.brand strong{font-size:20px;color:var(--teal)}
-.brand p{font-size:12px;color:#839292}
-.cta{
-  background:var(--dark);color:white;
-  text-align:center;padding:65px 20px;
+.partner-content{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.partner h2{font-size:clamp(25px,4vw,39px);font-weight:900}
+.partner p{font-size:13px;color:#d0e4e2;margin-top:8px}
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px}
+.contact-info{background:var(--dark);color:white;border-radius:12px;padding:32px}
+.contact-info h3{font-size:22px;margin-bottom:20px}
+.contact-info p{font-size:12px;color:#c2d3d1;margin-bottom:22px}
+.contact-line{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.contact-line small{display:block;color:#a6bcba;font-size:10px}
+.contact-line a{font-size:14px;font-weight:800;direction:ltr;display:inline-block}
+.contact-line a:hover{color:var(--orange)}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:800}
+.field input,.field textarea{
+ border:1px solid var(--border);border-radius:7px;
+ padding:13px;background:#fbfdfc;outline:none;font-size:12px
 }
-.cta h2{font-size:30px;margin-bottom:12px}
-.cta p{font-size:14px;color:#c1d4d1;margin-bottom:25px}
-.contact-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+.field input:focus,.field textarea:focus{border-color:var(--teal)}
+.field textarea{min-height:120px;resize:vertical}
+.form-note{grid-column:1/-1;font-size:10px;color:var(--muted)}
+/* FOOTER */
+footer{background:#0b2226;color:white;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px;padding-bottom:40px}
+.footer-about p{font-size:12px;color:#a9bcba;max-width:350px;margin-top:15px}
+.footer-col h4{font-size:14px;margin-bottom:15px;color:var(--orange)}
+.footer-col a{display:block;font-size:12px;color:#b9c9c8;margin:9px 0}
+.footer-col a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;gap:15px;font-size:10px;color:#91a7a5}
+.footer-bottom strong{color:var(--teal)}
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+/* RESPONSIVE */
+@media(max-width:900px){
+ .nav-links{gap:13px}
+ .nav-links a{font-size:11px}
+ .nav-contact{display:none}
+ .about-grid,.feature-grid{gap:30px}
 }
-.contact-item{
-  padding:25px;border:1px solid #e8eeee;
-  border-radius:10px;text-align:center;
+@media(max-width:700px){
+ .section{padding:70px 0}
+ .menu-btn{display:block}
+ .nav{min-height:70px}
+ .nav-links{
+  display:none;position:absolute;top:70px;right:0;left:0;
+  background:white;padding:20px 5%;border-bottom:1px solid var(--border);
+  flex-direction:column;align-items:stretch;gap:0
+ }
+ .nav-links.active{display:flex}
+ .nav-links a{padding:11px 0;border-bottom:1px solid var(--border);font-size:13px}
+ .hero{min-height:590px;background-position:55% center}
+ .hero-content{padding:85px 0}
+ .hero-mark{bottom:20px}
+ .trust-grid{grid-template-columns:1fr 1fr}
+ .trust-item{border-bottom:1px solid rgba(255,255,255,.1)}
+ .about-grid,.feature-grid,.contact-grid{grid-template-columns:1fr}
+ .about-visual{min-height:300px}
+ .about-visual img{height:300px}
+ .about-tag{right:10px;bottom:-15px}
+ .business-grid,.brand-grid{grid-template-columns:1fr}
+ .business-card img{height:220px}
+ .product-grid{grid-template-columns:1fr 1fr}
+ .partner-content{align-items:flex-start;flex-direction:column}
+ .contact-form{grid-template-columns:1fr}
+ .field.full,.form-note{grid-column:auto}
+ .footer-grid{grid-template-columns:1fr;gap:28px}
+ .footer-bottom{flex-direction:column}
 }
-.contact-item h3{font-size:16px;margin-bottom:8px}
-.contact-item p,.contact-item a{font-size:13px;color:#708080}
-footer{
-  background:#10262a;color:#c4d2d0;
-  padding:30px 0;text-align:center;font-size:12px
-}
-footer strong{color:white}
-@media(max-width:750px){
-  nav{display:none}
-  .nav{min-height:70px}
-  .logo{font-size:22px}
-  .hero{padding:75px 0}
-  .about-grid{grid-template-columns:1fr}
-  .product-grid{grid-template-columns:1fr}
-  .brand-strip{grid-template-columns:1fr}
-  .contact-grid{grid-template-columns:1fr}
-  .section{padding:60px 0}
+@media(max-width:390px){
+ .product-grid{grid-template-columns:1fr}
+ .hero-actions .btn{width:100%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="container nav">
-  <a class="logo" href="#">
-    <span>ADOR</span> PART
-    <small>AUTOMOTIVE PARTS</small>
+ <div class="container nav">
+  <a href="#home" class="logo">
+   <div class="logo-symbol">A</div>
+   <div class="logo-name">آدُر پارت<small>ADOR PART</small></div>
   </a>
-  <nav>
-    <a href="#">صفحه اصلی</a>
-    <a href="#about">درباره ما</a>
-    <a href="#products">محصولات</a>
-    <a href="#brands">برندهای ما</a>
-    <a href="#contact">تماس با ما</a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">صفحه اصلی</a>
+   <a href="#about">درباره ما</a>
+   <a href="#business">حوزه فعالیت</a>
+   <a href="#brands">برندهای مجموعه</a>
+   <a href="#products">محصولات</a>
+   <a href="#contact">تماس با ما</a>
   </nav>
-  <a class="contact-btn" href="#contact">ارتباط با آدُر</a>
-</div>
+
+  <a class="nav-contact" href="tel:02634006616">تماس با آدُر ←</a>
+ </div>
 </header>
 
-<section class="hero">
-<div class="container hero-content">
-  <div class="eyebrow">ADOR PART · AUTOMOTIVE INDUSTRY</div>
-  <h1>فراتر از یک قطعه،<br><span>تعهد به کیفیت.</span></h1>
-  <p>
-    آدُر پارت؛ مجموعه‌ای فعال در حوزه قطعات خودرو،
-    با نگاهی حرفه‌ای به کیفیت محصولات، توسعه بازار
-    و ایجاد همکاری‌های تجاری پایدار.
-  </p>
-  <div class="hero-links">
-    <a class="btn btn-orange" href="#products">مشاهده محصولات</a>
-    <a class="btn btn-outline" href="#about">آشنایی با آدُر</a>
+<main>
+
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="hero-label"><span></span> مجموعه تجاری و صنعتی آدُر پارت</div>
+   <h1>فراتر از یک <strong>صنعت</strong></h1>
+   <h2>قدرت در تأمین، تعهد در کیفیت</h2>
+   <p>
+    آدُر پارت با تمرکز بر حوزه قطعات خودرو، توسعه برند و فعالیت‌های تجاری،
+    در مسیر ایجاد ارتباطی مؤثر میان محصول، بازار و مشتری حرکت می‌کند.
+   </p>
+   <div class="hero-actions">
+    <a href="#business" class="btn btn-primary">آشنایی با فعالیت‌ها ←</a>
+    <a href="#contact" class="btn btn-outline">ارتباط با مجموعه</a>
+   </div>
   </div>
-</div>
+ </div>
+ <div class="hero-mark">ADOR PART</div>
 </section>
+
+<div class="trust-strip">
+ <div class="container trust-grid">
+  <div class="trust-item"><strong>ADOR PART</strong><span>هویت یک مجموعه</span></div>
+  <div class="trust-item"><strong>قطعات خودرو</strong><span>حوزه تخصصی فعالیت</span></div>
+  <div class="trust-item"><strong>توسعه برند</strong><span>نگاه رو به آینده</span></div>
+  <div class="trust-item"><strong>همکاری تجاری</strong><span>ارتباط با بازار</span></div>
+ </div>
+</div>
 
 <section class="section" id="about">
-<div class="container about-grid">
-  <div class="about-text">
-    <div class="eyebrow">ABOUT ADOR PART</div>
-    <h2>نگاهی رو به جلو<br><span>در صنعت قطعات خودرو</span></h2>
-    <p>
-      آدُر پارت با هدف فعالیت حرفه‌ای در بازار قطعات خودرو،
-      توسعه محصولات و گسترش شبکه همکاری‌های تجاری شکل گرفته است.
-    </p>
-    <p>
-      ما به دنبال ساخت مجموعه‌ای ماندگار هستیم؛
-      مجموعه‌ای که کیفیت، اعتماد و توسعه مستمر
-      بخش جدایی‌ناپذیر فعالیت‌های آن باشد.
-    </p>
+ <div class="container about-grid">
+  <div class="about-visual reveal">
+   <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85" alt="محیط صنعتی و مهندسی">
+   <div class="about-tag">ADOR PART<br><small>فراتر از یک صنعت</small></div>
   </div>
-  <div class="about-visual">
-    <div>
-      <strong>ADOR</strong>
-      <small>BEYOND INDUSTRY</small>
-    </div>
+
+  <div class="about-text reveal">
+   <div class="eyebrow">ABOUT ADOR PART</div>
+   <h2 class="section-title">نگاهی فراتر از قطعات خودرو</h2>
+   <p>
+    آدُر پارت مجموعه‌ای فعال در حوزه قطعات خودرو و تجارت این صنعت است.
+    رویکرد ما بر توسعه فعالیت‌های تجاری، معرفی محصولات و ایجاد ارتباط
+    حرفه‌ای با فعالان بازار قطعات خودرو استوار است.
+   </p>
+   <p>
+    ما باور داریم توسعه یک برند تنها به عرضه محصول محدود نمی‌شود؛
+    بلکه کیفیت ارتباط، شناخت بازار و استمرار در مسیر رشد نیز اهمیت دارد.
+   </p>
+   <div class="about-points">
+    <div class="about-point"><i>✓</i> توسعه فعالیت‌های تجاری</div>
+    <div class="about-point"><i>✓</i> توسعه برندهای تخصصی</div>
+    <div class="about-point"><i>✓</i> تنوع حوزه محصولات</div>
+    <div class="about-point"><i>✓</i> همکاری با فعالان بازار</div>
+   </div>
   </div>
-</div>
+ </div>
 </section>
 
-<section class="section products" id="products">
-<div class="container">
-  <div class="section-title">
-    <span>OUR PRODUCTS</span>
-    <h2>محصولات آدُر</h2>
-    <p>نگاهی به حوزه‌های فعالیت و محصولات مجموعه</p>
+<section class="section business-section" id="business">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">OUR BUSINESS</div>
+   <h2 class="section-title">حوزه‌های فعالیت</h2>
+   <p class="section-desc">نگاهی به زمینه‌های اصلی فعالیت مجموعه آدُر پارت در صنعت قطعات خودرو.</p>
   </div>
-  <div class="product-grid">
-    <article class="product">
-      <div class="product-number">01 / BRAKING SYSTEM</div>
-      <h3>سیستم ترمز</h3>
-      <p>معرفی محصولات و قطعات مرتبط با سیستم ترمز خودرو.</p>
-    </article>
-    <article class="product">
-      <div class="product-number">02 / ENGINE PARTS</div>
-      <h3>قطعات موتوری</h3>
-      <p>معرفی قطعات و محصولات مرتبط با مجموعه موتور خودرو.</p>
-    </article>
-    <article class="product">
-      <div class="product-number">03 / ELECTRICAL</div>
-      <h3>قطعات برقی</h3>
-      <p>معرفی محصولات برقی و الکترونیکی خودرو.</p>
-    </article>
+
+  <div class="business-grid">
+   <article class="business-card reveal">
+    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="قطعات موتوری خودرو">
+    <div class="business-body">
+     <span class="card-number">01 / ENGINE</span>
+     <h3>قطعات موتوری</h3>
+     <p>فعالیت در حوزه قطعات و ملزومات مرتبط با سیستم موتور خودرو.</p>
+     <a href="#products" class="card-link">مشاهده حوزه محصولات ←</a>
+    </div>
+   </article>
+
+   <article class="business-card reveal">
+    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=80" alt="سیستم ترمز خودرو">
+    <div class="business-body">
+     <span class="card-number">02 / BRAKE SYSTEM</span>
+     <h3>سیستم ترمز</h3>
+     <p>توسعه و عرضه محصولات مرتبط با سیستم ترمز و لنت خودرو.</p>
+     <a href="#brands" class="card-link">آشنایی با آدُر لنت ←</a>
+    </div>
+   </article>
+
+   <article class="business-card reveal">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="قطعات برقی خودرو">
+    <div class="business-body">
+     <span class="card-number">03 / ELECTRONICS</span>
+     <h3>قطعات برقی</h3>
+     <p>قطعات و تجهیزات الکتریکی و الکترونیکی مورد استفاده در خودرو.</p>
+     <a href="#brands" class="card-link">آشنایی با آدُر الکترونیک ←</a>
+    </div>
+   </article>
   </div>
-</div>
+ </div>
 </section>
 
 <section class="section" id="brands">
-<div class="container">
-  <div class="section-title">
-    <span>OUR BRANDS</span>
-    <h2>برندهای آدُر</h2>
-    <p>گسترش فعالیت در حوزه‌های مختلف صنعت خودرو</p>
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">OUR BRANDS</div>
+   <h2 class="section-title">برندهای مجموعه آدُر</h2>
+   <p class="section-desc">برندهایی با هویت تخصصی در حوزه قطعات و تجهیزات خودرو.</p>
   </div>
-  <div class="brand-strip">
-    <div class="brand">
-      <strong>آدُر لنت</strong>
-      <p>توقفی مطمئن، سفری ایمن</p>
+
+  <div class="brand-grid">
+   <article class="brand-card reveal">
+    <span class="brand-en">ADOR / BRAKE SYSTEM</span>
+    <div>
+     <h3>آدُر لنت</h3>
+     <p>لنت بی‌صدای آدُر لنت</p>
     </div>
-    <div class="brand">
-      <strong>آدُر الکترونیک</strong>
-      <p>مجموعه قطعات برقی خودرو</p>
+   </article>
+
+   <article class="brand-card reveal">
+    <span class="brand-en">ADOR / ELECTRONICS</span>
+    <div>
+     <h3>آدُر الکترونیک</h3>
+     <p>مجموعه قطعات برقی خودرو آدُر</p>
     </div>
-    <div class="brand">
-      <strong>ADOR PART</strong>
-      <p>قطعات خودرو</p>
+   </article>
+
+   <article class="brand-card reveal">
+    <span class="brand-en">ADOR / PARTS</span>
+    <div>
+     <h3>آدُر پارت</h3>
+     <p>توسعه و فعالیت در حوزه قطعات خودرو</p>
     </div>
+   </article>
   </div>
-</div>
+ </div>
 </section>
 
-<section class="cta">
-<h2>همکاری با آدُر</h2>
-<p>برای توسعه همکاری‌های تجاری و دریافت اطلاعات بیشتر با ما در ارتباط باشید.</p>
-<a class="btn btn-orange" href="#contact">ارتباط با مجموعه</a>
+<section class="section feature">
+ <div class="container feature-grid">
+  <div class="reveal">
+   <div class="eyebrow" style="color:#8ed8d3">OUR VISION</div>
+   <h2>ساختن آینده‌ای <span>بزرگ‌تر</span> برای صنعت</h2>
+   <p>
+    نگاه آدُر پارت به توسعه، فراتر از یک محصول یا بازار است.
+    ما به دنبال گسترش ارتباطات تجاری، توسعه برند و ایجاد فرصت‌های
+    همکاری پایدار در صنعت قطعات خودرو هستیم.
+   </p>
+   <a href="#contact" class="btn btn-primary">شروع همکاری با آدُر</a>
+  </div>
+  <div class="feature-image reveal">
+   <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85" alt="صنعت و فناوری">
+  </div>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">PRODUCT CATEGORIES</div>
+   <h2 class="section-title">دسته‌بندی محصولات</h2>
+   <p class="section-desc">بخشی از گروه‌های کالایی مرتبط با فعالیت مجموعه.</p>
+  </div>
+
+  <div class="product-grid">
+   <div class="product-card reveal"><div class="product-icon">⚙</div><h3>قطعات موتوری</h3><p>قطعات و ملزومات موتور خودرو</p></div>
+   <div class="product-card reveal"><div class="product-icon">◈</div><h3>لنت ترمز</h3><p>محصولات مرتبط با سیستم ترمز</p></div>
+   <div class="product-card reveal"><div class="product-icon">⌁</div><h3>قطعات الکتریکی</h3><p>تجهیزات و قطعات برقی خودرو</p></div>
+   <div class="product-card reveal"><div class="product-icon">⛭</div><h3>وایر شمع</h3><p>قطعات مرتبط با سیستم جرقه‌زنی</p></div>
+   <div class="product-card reveal"><div class="product-icon">◉</div><h3>رله و اتصالات</h3><p>قطعات و اتصالات الکتریکی خودرو</p></div>
+   <div class="product-card reveal"><div class="product-icon">▣</div><h3>سایر قطعات</h3><p>گروه‌های متنوع قطعات خودرو</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="partner">
+ <div class="container partner-content">
+  <div>
+   <h2>به شبکه همکاری آدُر بپیوندید</h2>
+   <p>برای همکاری تجاری، تأمین محصولات و درخواست نمایندگی با ما در ارتباط باشید.</p>
+  </div>
+  <a href="#contact" class="btn btn-primary">درخواست همکاری ←</a>
+ </div>
 </section>
 
 <section class="section" id="contact">
-<div class="container">
-  <div class="section-title">
-    <span>CONTACT US</span>
-    <h2>راه‌های ارتباطی</h2>
-    <p>برای ارتباط با مجموعه آدُر از راه‌های زیر استفاده کنید.</p>
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">CONTACT US</div>
+   <h2 class="section-title">ارتباط با آدُر پارت</h2>
+   <p class="section-desc">برای ارتباط با واحدهای مختلف مجموعه از اطلاعات زیر استفاده کنید.</p>
   </div>
+
   <div class="contact-grid">
-    <div class="contact-item">
-      <h3>آدرس مجموعه</h3>
-      <p>کرج، بلوار چمران، پشت پاساژ رضا، ساختمان آدُر</p>
+   <div class="contact-info reveal">
+    <h3>راه‌های ارتباطی</h3>
+    <p>مجموعه آدُر پارت آماده دریافت درخواست‌های تجاری و ارتباط با مشتریان و همکاران است.</p>
+
+    <div class="contact-line">
+     <small>دفتر مرکزی اول</small>
+     <a href="tel:02634006616">02634006616</a>
     </div>
-    <div class="contact-item">
-      <h3>اینستاگرام</h3>
-      <a href="https://instagram.com/ADOR_AUTOPARTS" target="_blank">ADOR_AUTOPARTS</a>
+    <div class="contact-line">
+     <small>دفتر مرکزی دوم</small>
+     <a href="tel:02634006617">02634006617</a>
     </div>
-    <div class="contact-item">
-      <h3>تلگرام</h3>
-      <a href="https://t.me/adorautoparts" target="_blank">ADOR PART</a>
+    <div class="contact-line">
+     <small>مدیریت</small>
+     <a href="tel:09120579460">09120579460</a>
     </div>
+    <div class="contact-line">
+     <small>مدیریت مالی – سامیا چتریزه</small>
+     <a href="tel:09102880699">09102880699</a>
+    </div>
+    <div class="contact-line">
+     <small>امور مالی</small>
+     <a href="tel:09922441134">09922441134</a>
+    </div>
+
+    <div class="contact-line">
+     <small>نشانی</small>
+     <span style="font-size:12px">کرج، بلوار چمران، پشت پاساژ رضا، ساختمان آدُر</span>
+    </div>
+   </div>
+
+   <form class="contact-form reveal" id="contactForm">
+    <div class="field">
+     <label for="name">نام و نام خانوادگی</label>
+     <input id="name" name="name" required placeholder="نام شما">
+    </div>
+    <div class="field">
+     <label for="phone">شماره تماس</label>
+     <input id="phone" name="phone" required type="tel" placeholder="09xxxxxxxxx">
+    </div>
+    <div class="field full">
+     <label for="subject">موضوع درخواست</label>
+     <input id="subject" name="subject" placeholder="درخواست همکاری، نمایندگی یا خرید">
+    </div>
+    <div class="field full">
+     <label for="message">پیام شما</label>
+     <textarea id="message" name="message" placeholder="متن پیام خود را بنویسید..."></textarea>
+    </div>
+    <p class="form-note">با انتخاب دکمه زیر، متن درخواست در پیام‌رسان واتساپ آماده ارسال می‌شود.</p>
+    <button type="submit" class="btn btn-primary">ارسال درخواست ←</button>
+   </form>
   </div>
-</div>
+ </div>
 </section>
 
+</main>
+
 <footer>
-<div class="container">
-  <strong>ADOR PART</strong>
-  <p>© تمامی حقوق برای مجموعه آدُر پارت محفوظ است.</p>
-</div>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-about">
+    <a href="#home" class="logo">
+     <div class="logo-symbol">A</div>
+     <div class="logo-name">آدُر پارت<small>ADOR PART</small></div>
+    </a>
+    <p>آدُر پارت؛ فعال در حوزه قطعات خودرو، توسعه برند و فعالیت‌های تجاری. فراتر از یک صنعت.</p>
+   </div>
+
+   <div class="footer-col">
+    <h4>دسترسی سریع</h4>
+    <a href="#about">درباره ما</a>
+    <a href="#business">حوزه فعالیت</a>
+    <a href="#brands">برندهای مجموعه</a>
+    <a href="#products">محصولات</a>
+    <a href="#contact">تماس با ما</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>شبکه‌های اجتماعی</h4>
+    <a href="https://www.instagram.com/ADOR_AUTOPARTS/" target="_blank" rel="noopener">اینستاگرام آدُر پارت</a>
+    <a href="https://t.me/adorautoparts" target="_blank" rel="noopener">تلگرام آدُر پارت</a>
+    <a href="#contact">ارتباط با مجموعه</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© تمامی حقوق متعلق به <strong>آدُر پارت</strong> است.</span>
+   <span>ADOR PART | فراتر از یک صنعت</span>
+  </div>
+ </div>
 </footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+ navLinks.classList.toggle('active');
+ menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('active');
+  menuBtn.textContent='☰';
+ });
+});
+
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+document.getElementById('contactForm').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const subject=document.getElementById('subject').value.trim();
+ const message=document.getElementById('message').value.trim();
+
+ const text=
+ `درخواست جدید از سایت آدُر پارت%0A`+
+ `نام: ${encodeURIComponent(name)}%0A`+
+ `شماره تماس: ${encodeURIComponent(phone)}%0A`+
+ `موضوع: ${encodeURIComponent(subject)}%0A`+
+ `پیام: ${encodeURIComponent(message)}`;
+
+ // شماره واتساپ رسمی مجموعه پس از تعیین، اینجا قرار می‌گیرد.
+ alert('فرم شما آماده است. برای فعال شدن ارسال مستقیم، شماره واتساپ رسمی مجموعه باید به سایت اضافه شود.');
+});
+</script>
 
 </body>
 </html>
