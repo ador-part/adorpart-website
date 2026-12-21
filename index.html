@@ -1,384 +1,426 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آدُر پارت | فراتر از یک صنعت</title>
-<meta name="description" content="آدُر پارت، مجموعه فعال در صنعت قطعات خودرو">
-
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آدُر پارت | آدُر فراتر از یک صنعت</title>
+<meta name="description" content="آدُر پارت، مجموعه فعال در حوزه قطعات خودرو و فعالیت‌های تجاری مرتبط. برندهای آدُر پارت، آدُر لنت، آدُر الکترونیک و آدُر واشر. دفتر مرکزی: کرج.">
+<meta name="theme-color" content="#052e30">
+<link rel="icon" href="photo_2026-12-21_12-42-29.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="آدُر پارت | آدُر فراتر از یک صنعت">
+<meta property="og:description" content="مجموعه فعال در حوزه قطعات خودرو؛ آدُر پارت، آدُر لنت، آدُر الکترونیک، آدُر واشر.">
+<meta property="og:url" content="https://adorpart.ir/">
+<meta property="og:image" content="https://adorpart.ir/photo_2026-12-21_12-47-06.jpg">
+<link rel="canonical" href="https://adorpart.ir/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"آدُر پارت","alternateName":"ADOR PART","url":"https://adorpart.ir","image":"https://adorpart.ir/photo_2026-12-21_12-42-29.jpg","telephone":"+982634006616","address":{"@type":"PostalAddress","addressLocality":"کرج","addressCountry":"IR","streetAddress":"بلوار چمران، پشت پاساژ رضا، ساختمان آدُر"},"sameAs":["https://instagram.com/ADOR_AUTOPARTS","https://t.me/adorautoparts","https://rubika.ir/adorpart"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --teal:#079b98;
-  --dark:#073b3b;
-  --orange:#f28b32;
-  --light:#f3f8f7;
-  --text:#183536;
-}
+:root{--teal:#079b98;--deep:#052e30;--ink:#0a3d3f;--orange:#f28b32;--mist:#eef6f5;--line:#d8e6e4;--text:#183536;--soft:#5f7a7a}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Vazirmatn',sans-serif;
-  color:var(--text);
-  line-height:1.9;
-  overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--text);line-height:1.9;font-size:16px;overflow-x:hidden;background:#fff}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.container{width:min(1160px,92%);margin:auto}
-section{padding:85px 0}
-header{
-  position:sticky;top:0;z-index:100;
-  background:#fff;border-bottom:1px solid #e5eeee;
-}
-nav{
-  min-height:82px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1180px,92%);margin:auto}
+section{padding:96px 0}
+.btn{display:inline-block;padding:13px 28px;background:var(--orange);color:#fff;font-weight:700;font-size:15px;border:2px solid var(--orange);transition:.25s}
+.btn:hover{background:#fff;color:var(--orange)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{background:#fff;color:var(--deep)}
+
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;z-index:999;display:grid;place-items:center;color:#fff}
+#intro .cur{position:absolute;top:0;bottom:0;width:50.2%;background:var(--deep);transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#intro .cur.l{left:0;background:linear-gradient(90deg,#031c1e,var(--deep))}
+#intro .cur.r{right:0;background:linear-gradient(270deg,#031c1e,var(--deep))}
+#intro .grid{position:absolute;inset:-50%;background:
+ repeating-linear-gradient(90deg,rgba(7,155,152,.12) 0 1px,transparent 1px 90px),
+ repeating-linear-gradient(0deg,rgba(7,155,152,.12) 0 1px,transparent 1px 90px);
+ transform:perspective(600px) rotateX(62deg) translateY(0);animation:gridmove 3s linear infinite;opacity:.9}
+@keyframes gridmove{to{transform:perspective(600px) rotateX(62deg) translateY(90px)}}
+#intro .glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(7,155,152,.55),transparent 65%);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.7}}
+#intro .scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#35d1c5,var(--orange),#35d1c5,transparent);box-shadow:0 0 30px 6px rgba(53,209,197,.5);animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%{top:-5%}100%{top:105%}}
+#intro .core{position:relative;z-index:2;text-align:center;padding:20px;transition:opacity .5s,transform .8s}
+#intro .badge{width:118px;height:118px;margin:0 auto 26px;background:#fff;border-radius:50%;display:grid;place-items:center;padding:12px;opacity:0;transform:scale(.4) rotate(-90deg);animation:badge 1s .3s cubic-bezier(.2,1.2,.3,1) forwards;box-shadow:0 0 0 0 rgba(242,139,50,.6)}
+#intro .badge img{width:100%;height:100%;object-fit:contain}
+@keyframes badge{to{opacity:1;transform:none;box-shadow:0 0 0 14px rgba(242,139,50,.18),0 0 60px rgba(53,209,197,.45)}}
+#intro .word{font-weight:900;font-size:clamp(34px,8vw,76px);letter-spacing:.22em;direction:ltr;line-height:1.2}
+#intro .word span{display:inline-block;opacity:0;transform:translateY(40px) scaleY(1.6);filter:blur(10px);animation:letter .7s forwards}
+#intro .word .o{color:var(--orange)}
+@keyframes letter{to{opacity:1;transform:none;filter:none}}
+#intro .tag{margin-top:12px;font-size:clamp(15px,3vw,22px);color:#bfe6e2;opacity:0;animation:fadein 1s 1.5s forwards}
+@keyframes fadein{to{opacity:1}}
+#intro .bar{width:min(320px,70vw);height:3px;background:rgba(255,255,255,.15);margin:30px auto 10px;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--orange))}
+#intro .pct{font-size:13px;color:#9dc9c5;direction:ltr;font-variant-numeric:tabular-nums}
+#intro .skip{position:absolute;z-index:3;bottom:28px;left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(255,255,255,.35);color:#cfe9e6;font:inherit;font-size:13px;padding:6px 18px;cursor:pointer}
+#intro .skip:hover{background:rgba(255,255,255,.12)}
+#intro.open .core,#intro.open .skip,#intro.open .scan,#intro.open .grid,#intro.open .glow{opacity:0;transform:scale(1.15);transition:opacity .45s,transform .8s}
+#intro.open .cur.l{transform:translateX(-101%)}
+#intro.open .cur.r{transform:translateX(101%)}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:center;gap:12px}
-.logo img{
-  width:65px;height:65px;
-  object-fit:contain;
-}
-.logo strong{font-size:21px;color:var(--dark)}
-.logo small{display:block;font-size:10px;letter-spacing:2px;color:#718585}
-.links{display:flex;gap:23px;align-items:center;font-size:13px;font-weight:700}
-.links a:hover{color:var(--teal)}
-.contact-btn,.btn{
-  display:inline-block;padding:11px 22px;
-  border-radius:6px;background:var(--orange);
-  color:white;font-weight:800;font-size:13px;
-}
-.menu{display:none;border:0;background:var(--light);padding:9px 13px;font-size:22px}
+.logo img{height:58px;width:auto;max-width:90px;object-fit:contain}
+.logo b{font-size:20px;color:var(--ink);line-height:1.2}
+.logo small{display:block;font-size:11px;letter-spacing:.3em;color:var(--soft);direction:ltr;text-align:right;font-weight:400}
+.links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.links a:not(.btn){position:relative;padding:4px 0}
+.links a:not(.btn)::after{content:"";position:absolute;right:0;bottom:-2px;height:2px;width:0;background:var(--orange);transition:.25s}
+.links a:not(.btn):hover::after{width:100%}
+.links .btn{padding:8px 20px;font-size:14px}
+.menu{display:none;background:var(--mist);border:0;width:46px;height:46px;font-size:22px;cursor:pointer;color:var(--ink)}
 
-/* HERO */
-.hero{
-  background:linear-gradient(120deg,#052e30,#075957);
-  color:#fff;
-  position:relative;
-  overflow:hidden;
-}
-.hero-grid{
-  min-height:570px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:35px;
-}
-.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.5}
-.hero h1 span{color:#35d1c5}
-.hero p{color:#d2e5e3;margin-top:20px;max-width:530px;font-size:15px}
-.hero-image{
-  width:100%;
-  min-height:420px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-.hero-image img{
-  width:100%;
-  height:500px;
-  object-fit:contain;
-  object-position:center;
-}
-.hero-buttons{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn-outline{border:1px solid #fff;background:transparent}
+/* ===== HERO ===== */
+.hero{background:radial-gradient(1000px 500px at 75% 40%,#0a7977 0,transparent 60%),linear-gradient(120deg,#031f21,#064f4e);color:#fff;padding:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.03) 60px 61px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;min-height:calc(100vh - 78px);max-height:760px;position:relative;padding:50px 0}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.35;font-weight:900}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hero h1 .ln:nth-child(2)>span{color:#35d1c5;transition-delay:.18s}
+.hero p{max-width:500px;margin-top:22px;color:#cfe6e3;font-size:16px}
+.hero .acts{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .copy>*{opacity:0;transition:opacity 1s .5s}
+.hero .art{display:grid;place-items:center;opacity:0;transform:scale(1.12);transition:opacity 1.4s .2s,transform 1.8s .2s cubic-bezier(.2,.8,.2,1);position:relative}
+.hero .art::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(242,139,50,.55);animation:spin 18s linear infinite;border-top-color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .art img{width:100%;max-height:560px;object-fit:contain;position:relative;transition:transform .2s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+body.go .hero h1 .ln>span{transform:none}
+body.go .hero .copy>*{opacity:1}
+body.go .hero .art{opacity:1;transform:none}
 
-/* TITLES */
-.heading{margin-bottom:35px}
-.heading span{color:var(--orange);font-size:12px;font-weight:900}
-.heading h2{font-size:clamp(25px,4vw,36px);color:var(--dark);margin-top:8px}
-.heading p{font-size:14px;color:#718585;margin-top:8px}
+/* ===== SHARED ===== */
+.sec-h{max-width:640px;margin-bottom:46px}
+.sec-h h2{font-size:clamp(28px,4.2vw,44px);line-height:1.5;color:var(--ink);font-weight:900}
+.sec-h p{margin-top:10px;color:var(--soft)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
 
-/* ABOUT */
-.two-col{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:50px;align-items:center;
-}
-.picture{
-  background:var(--light);
-  padding:15px;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-}
-.picture img{
-  width:100%;
-  height:420px;
-  object-fit:contain;
-  object-position:center;
-}
-.description h3{font-size:25px;color:var(--dark);margin-bottom:15px}
-.description p{font-size:14px;color:#718585;line-height:2.4;margin-bottom:12px}
-.highlight{
-  margin-top:20px;padding:12px 16px;
-  border-right:4px solid var(--orange);
-  background:var(--light);font-weight:800;color:var(--dark)
-}
+/* ===== ABOUT ===== */
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.about h2{font-size:clamp(28px,4vw,42px);line-height:1.6;color:var(--ink);font-weight:900;border-right:5px solid var(--orange);padding-right:22px}
+.about .txt p{font-size:17px;color:#3c5a5a;margin-bottom:18px;max-width:640px}
+.about .txt p:first-child{font-size:21px;color:var(--ink);font-weight:500}
 
-/* IMAGE SECTIONS */
-.soft{background:var(--light)}
-.feature-image{
-  background:#fff;padding:12px;border-radius:12px;
-  display:flex;justify-content:center;align-items:center;
-}
-.feature-image img{
-  width:100%;height:420px;object-fit:contain;
-}
-.feature-copy h2{font-size:32px;color:var(--dark);line-height:1.7}
-.feature-copy h2 span{color:var(--orange)}
-.feature-copy p{margin-top:18px;color:#718585;font-size:14px;line-height:2.4}
+/* ===== IMAGE FEATURES ===== */
+.feat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.feat.mist{background:var(--mist)}
+.feat figure{background:#fff;border:1px solid var(--line);padding:16px;position:relative}
+.feat figure::after{content:"";position:absolute;inset:auto auto -12px -12px;width:46%;height:46%;border-left:4px solid var(--orange);border-bottom:4px solid var(--orange);pointer-events:none}
+.feat figure img{width:100%;max-height:480px;object-fit:contain;margin:auto}
+.feat h2{font-size:clamp(28px,4vw,40px);line-height:1.6;color:var(--ink);font-weight:900}
+.feat p{margin-top:16px;color:#3c5a5a;font-size:16px;max-width:520px}
+.feat.rev .wrap>div{order:2}
 
-/* BRANDS */
-.dark-section{background:#052e30;color:white}
-.dark-section .heading h2{color:white}
-.dark-section .heading p{color:#c0d6d3}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{
-  padding:28px 15px;text-align:center;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:10px;transition:.2s;
-}
-.card:hover{transform:translateY(-5px);border-color:var(--teal)}
-.symbol{
-  width:52px;height:52px;border-radius:50%;
-  display:grid;place-items:center;
-  margin:0 auto 15px;background:var(--orange);
-  font-weight:900;font-size:20px;
-}
-.card h3{font-size:18px}
-.card p{font-size:12px;color:#c0d6d3;margin-top:8px}
+/* ===== BRANDS ===== */
+.brands{background:var(--deep);color:#fff}
+.brands .sec-h h2{color:#fff}.brands .sec-h p{color:#a9cfcb}
+.brow{display:grid;grid-template-columns:90px 1fr 1.2fr;align-items:center;gap:20px;padding:30px 24px;border-top:1px solid rgba(255,255,255,.16);transition:background .3s,padding .3s;position:relative}
+.brow:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.brow::before{content:"";position:absolute;right:0;top:0;bottom:0;width:0;background:var(--orange);transition:width .3s}
+.brow:hover{background:rgba(255,255,255,.06)}
+.brow:hover::before{width:5px}
+.brow .mk{font-size:34px;font-weight:900;color:var(--teal);line-height:1;direction:ltr}
+.brow h3{font-size:24px;font-weight:700}
+.brow .en{direction:ltr;text-align:right;font-size:13px;color:#8fc0bc;letter-spacing:.25em;margin-top:2px}
+.brow p{color:#c4dfdc;font-size:15px}
 
-/* ACTIVITIES */
-.activities{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.activity{
-  padding:25px 18px;border:1px solid #e3eeee;
-  border-radius:9px;
-}
-.activity small{color:var(--orange);font-weight:900}
-.activity h3{color:var(--dark);margin-top:12px;font-size:17px}
-.activity p{color:#718585;font-size:12px;margin-top:8px}
+/* ===== ACTIVITIES ===== */
+.act-list{list-style:none;columns:2;column-gap:60px}
+.act-list li{break-inside:avoid;padding:20px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
+.act-list li::before{content:"";flex:none;width:10px;height:10px;background:var(--orange);transform:translateY(-1px) rotate(45deg)}
+.act-list b{display:block;font-size:19px;color:var(--ink)}
+.act-list span{color:var(--soft);font-size:14px}
 
-/* COOPERATION */
-.cooperation{
-  background:var(--dark);color:white;text-align:center;
-}
-.cooperation h2{font-size:clamp(25px,4vw,36px)}
-.cooperation p{color:#d0e4e1;margin:15px auto 25px;font-size:14px}
+/* ===== COOPERATION ===== */
+.coop{background:linear-gradient(120deg,#079b98,#056d6b);color:#fff;text-align:center;padding:84px 0}
+.coop h2{font-size:clamp(28px,4.2vw,44px);font-weight:900;line-height:1.5}
+.coop p{max-width:560px;margin:14px auto 30px;color:#e3f4f2}
+.coop .btn{background:#fff;color:var(--deep);border-color:#fff}
+.coop .btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-info h3{color:var(--dark);margin-bottom:15px}
-.contact-item{padding:13px 0;border-bottom:1px solid #e5eeee}
-.contact-item strong{display:block;color:var(--dark);font-size:13px}
-.contact-item a,.contact-item span{
-  display:inline-block;color:#718585;font-size:14px;
-}
-.contact-item a{direction:ltr}
-.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.social a{background:var(--light);padding:9px 15px;border-radius:5px;font-size:12px}
-.contact-box{background:var(--light);padding:30px;border-radius:10px}
-.contact-box h3{color:var(--dark);font-size:22px}
-.contact-box p{color:#718585;font-size:14px;margin-top:15px;line-height:2.3}
+/* ===== CONTACT ===== */
+.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}
+.ci{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.ci strong{font-size:14px;color:var(--ink);font-weight:500}
+.ci a{direction:ltr;font-weight:700;font-size:18px;color:var(--teal);letter-spacing:.04em}
+.ci a:hover{color:var(--orange)}
+.ci.addr{display:block}.ci.addr span{display:block;color:#3c5a5a;margin-top:4px}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.soc a{border:1px solid var(--line);padding:8px 20px;font-size:14px;font-weight:500;transition:.25s}
+.soc a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cbox{background:var(--mist);padding:40px;border-top:5px solid var(--orange);align-self:start}
+.cbox h3{font-size:26px;color:var(--ink);font-weight:900}
+.cbox p{margin:12px 0 24px;color:#3c5a5a}
 
-/* FOOTER */
-footer{background:#052729;color:white;padding:30px 0}
-.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}
-.footer strong{font-size:20px}
-.footer span{color:var(--orange)}
-.footer p{font-size:11px;color:#b5ccca}
+/* ===== FOOTER ===== */
+footer{background:#031f21;color:#fff;padding:34px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot strong{font-size:20px;letter-spacing:.14em;direction:ltr}.foot strong span{color:var(--orange)}
+.foot p{font-size:13px;color:#a9cfcb}
+.callfab{display:none}
 
-/* MOBILE */
-@media(max-width:800px){
-  .links{gap:12px;font-size:11px}
-  .cards,.activities{grid-template-columns:repeat(2,1fr)}
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;text-align:center;min-height:0;max-height:none;padding:46px 0 36px;gap:10px}
+ .hero p{margin-inline:auto}.hero .acts{justify-content:center}
+ .hero .art{order:-1}.hero .art img{max-height:340px}
+ .about .wrap,.feat .wrap,.contact .wrap{grid-template-columns:1fr;gap:34px}
+ .feat.rev .wrap>div{order:0}
+ .act-list{columns:1}
+ .brow{grid-template-columns:60px 1fr;padding:24px 14px}.brow p{grid-column:1/-1}
 }
-@media(max-width:650px){
-  section{padding:60px 0}
-  nav{min-height:70px}
-  .logo img{width:52px;height:52px}
-  .menu{display:block}
-  .links{
-    display:none;position:absolute;top:70px;right:0;left:0;
-    background:#fff;padding:20px 5%;
-    flex-direction:column;align-items:stretch;
-  }
-  .links.open{display:flex}
-  .links a{padding:9px 0;border-bottom:1px solid #eee}
-  .hero-grid{grid-template-columns:1fr;padding:45px 0;text-align:center;gap:15px}
-  .hero p{margin:15px auto}
-  .hero-buttons{justify-content:center}
-  .hero-image{min-height:0}
-  .hero-image img{height:auto;max-height:390px}
-  .two-col,.contact-grid{grid-template-columns:1fr;gap:28px}
-  .picture img,.feature-image img{height:auto;max-height:380px}
-  .feature-copy{order:-1}
-  .footer{flex-direction:column;text-align:center}
+@media(max-width:760px){
+ section{padding:64px 0}
+ .menu{display:block}
+ .links{display:none;position:absolute;top:78px;right:0;left:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:12px 5% 20px;border-bottom:1px solid var(--line);font-size:16px}
+ .links.open{display:flex}
+ .links a:not(.btn){padding:12px 0;border-bottom:1px solid var(--line)}
+ .links .btn{margin-top:14px;text-align:center}
+ .ci a{font-size:17px}
+ .cbox{padding:28px}
+ .callfab{display:grid;place-items:center;position:fixed;z-index:90;left:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--orange);color:#fff;font-size:24px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+ .foot{flex-direction:column;text-align:center}
 }
-@media(max-width:370px){
-  .cards,.activities{grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){
+ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .rv{opacity:1;transform:none}
 }
 </style>
 </head>
+<body class="lock">
 
-<body>
+<!-- INTRO -->
+<div id="intro" aria-hidden="true">
+  <div class="cur l"></div><div class="cur r"></div>
+  <div class="grid"></div><div class="glow"></div><div class="scan"></div>
+  <div class="core">
+    <div class="badge"><img src="photo_2026-12-21_12-42-29.jpg" alt=""></div>
+    <div class="word" id="word"></div>
+    <div class="tag">آدُر فراتر از یک صنعت</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+  <button class="skip" id="skip" type="button">رد کردن</button>
+</div>
 
 <header>
-<nav class="container">
-  <a class="logo" href="#home">
-    <img src="photo_2026-12-21_12-42-29.jpg" alt="لوگوی آدُر">
-    <strong>آدُر پارت<small>ADOR PART</small></strong>
-  </a>
-
-  <button class="menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
-
-  <div class="links">
-    <a href="#home">صفحه اصلی</a>
-    <a href="#about">درباره ما</a>
-    <a href="#brands">برندهای مجموعه</a>
-    <a href="#activities">حوزه فعالیت</a>
-    <a href="#contact">تماس با ما</a>
-  </div>
-</nav>
+  <nav class="wrap">
+    <a class="logo" href="#home" aria-label="آدُر پارت، صفحه اصلی">
+      <img src="photo_2026-12-21_12-42-29.jpg" alt="لوگوی آدُر">
+      <b>آدُر پارت<small>ADOR PART</small></b>
+    </a>
+    <button class="menu" id="menu" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="links">☰</button>
+    <div class="links" id="links">
+      <a href="#about">درباره آدُر</a>
+      <a href="#brands">برندها</a>
+      <a href="#activities">حوزه فعالیت</a>
+      <a href="#contact">تماس با ما</a>
+      <a class="btn" href="tel:02634006616">تماس با دفتر</a>
+    </div>
+  </nav>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-<div class="container hero-grid">
-  <div>
-    <div class="heading"><span>ADOR PART</span></div>
-    <h1>آدُر؛<br><span>فراتر از یک صنعت</span></h1>
-    <p>نگاهی توسعه‌محور به دنیای قطعات خودرو؛ با تمرکز بر گسترش فعالیت‌های تجاری، توسعه برندها و ایجاد ارتباطی پایدار با فعالان این صنعت.</p>
-    <div class="hero-buttons">
-      <a class="btn" href="#brands">برندهای مجموعه</a>
-      <a class="btn btn-outline" href="#contact">ارتباط با ما</a>
+  <div class="wrap">
+    <div class="copy">
+      <h1><span class="ln"><span>آدُر</span></span><span class="ln"><span>فراتر از یک صنعت</span></span></h1>
+      <p>مجموعه‌ای فعال در حوزه قطعات خودرو و فعالیت‌های تجاری مرتبط، با نگاهی توسعه‌محور و ارتباطی پایدار با فعالان این صنعت.</p>
+      <div class="acts">
+        <a class="btn" href="#brands">برندهای آدُر</a>
+        <a class="btn ghost" href="#contact">ارتباط با ما</a>
+      </div>
+    </div>
+    <div class="art"><img id="leo" src="photo_2026-12-21_12-47-06.jpg" alt="پلنگ آدُر"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 class="rv">نگاهی متفاوت به صنعت قطعات خودرو</h2>
+    <div class="txt rv">
+      <p>آدُر پارت مجموعه‌ای فعال در زمینه قطعات خودرو و فعالیت‌های تجاری مرتبط با این صنعت است.</p>
+      <p>ما با رویکردی توسعه‌محور، حوزه‌های فعالیت و برندهای خود را گسترش می‌دهیم و تلاش می‌کنیم ارتباطی مؤثر با بازار قطعات خودرو بسازیم.</p>
     </div>
   </div>
-  <div class="hero-image">
-    <img src="photo_2026-12-21_12-47-06.jpg" alt="پلنگ آدُر">
-  </div>
-</div>
 </section>
 
-<section id="about">
-<div class="container two-col">
-  <div class="picture">
-    <img src="photo_2026-12-21_12-47-06.jpg" alt="پلنگ آدُر">
+<section class="feat mist">
+  <div class="wrap">
+    <figure class="rv"><img src="photo_2026-12-21_12-48-53.jpg" alt="آدُر، پشتوانه‌ای بزرگ" loading="lazy"></figure>
+    <div class="rv">
+      <h2>آدُر، پشتوانه‌ای بزرگ</h2>
+      <p>پشت هر مسیر توسعه، تلاش، برنامه‌ریزی، تجربه و همکاری قرار دارد. آدُر با تکیه بر همین رویکرد، مسیری پایدار در صنعت قطعات خودرو می‌سازد.</p>
+    </div>
   </div>
-  <div class="description">
-    <div class="heading"><span>ABOUT ADOR</span><h2>درباره آدُر</h2></div>
-    <h3>نگاهی متفاوت به صنعت قطعات خودرو</h3>
-    <p>آدُر پارت مجموعه‌ای فعال در زمینه قطعات خودرو و فعالیت‌های تجاری مرتبط با این صنعت است.</p>
-    <p>ما با رویکردی توسعه‌محور، در مسیر گسترش حوزه‌های فعالیت، توسعه برندها و ایجاد ارتباط مؤثر با بازار قطعات خودرو حرکت می‌کنیم.</p>
-    <div class="highlight">آدُر فراتر از یک صنعت</div>
-  </div>
-</div>
 </section>
 
-<section class="soft">
-<div class="container two-col">
-  <div class="feature-image">
-    <img src="photo_2026-12-21_12-48-53.jpg" alt="آدُر، پشتوانه‌ای بزرگ">
+<section class="feat rev">
+  <div class="wrap">
+    <div class="rv">
+      <h2>پیشرو در جلب رضایت مصرف‌کننده</h2>
+      <p>اعتماد مشتریان و همراهی فعالان بازار از مهم‌ترین ارزش‌های آدُر است. هدف ما تجربه‌ای حرفه‌ای و ارتباطی ماندگار با مشتریان و همکاران تجاری است.</p>
+    </div>
+    <figure class="rv"><img src="photo_2026-12-21_12-53-06.jpg" alt="آدُر پیشرو در جلب رضایت مصرف‌کننده" loading="lazy"></figure>
   </div>
-  <div class="feature-copy">
-    <div class="heading"><span>OUR FOUNDATION</span></div>
-    <h2>آدُر،<br><span>پشتوانه‌ای بزرگ</span></h2>
-    <p>پشت هر مسیر توسعه، مجموعه‌ای از تلاش، برنامه‌ریزی، تجربه و همکاری قرار دارد. آدُر با تکیه بر این رویکرد، به دنبال ساختن مسیری پایدار در صنعت قطعات خودرو است.</p>
-  </div>
-</div>
 </section>
 
-<section>
-<div class="container two-col">
-  <div class="feature-copy">
-    <div class="heading"><span>CUSTOMER SATISFACTION</span></div>
-    <h2>پیشرو در جلب رضایت مصرف‌کننده</h2>
-    <p>اعتماد مشتریان و همراهی فعالان بازار، از مهم‌ترین ارزش‌های مسیر فعالیت آدُر است. تلاش ما ایجاد تجربه‌ای حرفه‌ای و ارتباطی ماندگار با مشتریان و همکاران تجاری است.</p>
+<section class="brands" id="brands">
+  <div class="wrap">
+    <div class="sec-h rv"><h2>برندهای آدُر</h2><p>چهار برند، چهار حوزه از قطعات خودرو.</p></div>
+    <div class="rv">
+      <div class="brow"><div class="mk">01</div><div><h3>آدُر پارت</h3><div class="en">ADOR PART</div></div><p>قطعات و محصولات خودرو</p></div>
+      <div class="brow"><div class="mk">02</div><div><h3>آدُر لنت</h3><div class="en">ADOR LENT</div></div><p>محصولات سیستم ترمز</p></div>
+      <div class="brow"><div class="mk">03</div><div><h3>آدُر الکترونیک</h3><div class="en">ADOR ELECTRONIC</div></div><p>قطعات برقی خودرو</p></div>
+      <div class="brow"><div class="mk">04</div><div><h3>آدُر واشر</h3><div class="en">ADOR GASKET</div></div><p>محصولات واشر و آب‌بندی موتور</p></div>
+    </div>
   </div>
-  <div class="feature-image">
-    <img src="photo_2026-12-21_12-53-06.jpg" alt="رضایت مصرف‌کننده">
-  </div>
-</div>
-</section>
-
-<section class="dark-section" id="brands">
-<div class="container">
-  <div class="heading">
-    <span>ADOR BRANDS</span>
-    <h2>برندهای مجموعه آدُر</h2>
-    <p>فعالیت در حوزه‌های مختلف قطعات خودرو</p>
-  </div>
-  <div class="cards">
-    <div class="card"><div class="symbol">A</div><h3>آدُر پارت</h3><p>قطعات و محصولات خودرو</p></div>
-    <div class="card"><div class="symbol">L</div><h3>آدُر لنت</h3><p>محصولات سیستم ترمز</p></div>
-    <div class="card"><div class="symbol">E</div><h3>آدُر الکترونیک</h3><p>قطعات برقی خودرو</p></div>
-    <div class="card"><div class="symbol">W</div><h3>آدُر واشر</h3><p>محصولات آب‌بندی موتور</p></div>
-  </div>
-</div>
 </section>
 
 <section id="activities">
-<div class="container">
-  <div class="heading">
-    <span>OUR ACTIVITIES</span>
-    <h2>حوزه‌های فعالیت</h2>
+  <div class="wrap">
+    <div class="sec-h rv"><h2>حوزه‌های فعالیت</h2></div>
+    <ul class="act-list rv">
+      <li><div><b>قطعات موتوری</b><span>قطعات و محصولات مرتبط با موتور خودرو</span></div></li>
+      <li><div><b>سیستم ترمز</b><span>محصولات و قطعات سیستم ترمز</span></div></li>
+      <li><div><b>قطعات برقی خودرو</b><span>قطعات و تجهیزات الکتریکی</span></div></li>
+      <li><div><b>واشر و آب‌بندی موتور</b><span>محصولات آب‌بندی موتور</span></div></li>
+      <li><div><b>فعالیت‌های تجاری و تأمین قطعات</b><span>تأمین و عرضه قطعات خودرو</span></div></li>
+    </ul>
   </div>
-  <div class="activities">
-    <div class="activity"><small>01 / ENGINE</small><h3>قطعات موتوری</h3><p>قطعات و محصولات مرتبط با موتور خودرو.</p></div>
-    <div class="activity"><small>02 / BRAKE</small><h3>سیستم ترمز</h3><p>محصولات و قطعات سیستم ترمز خودرو.</p></div>
-    <div class="activity"><small>03 / ELECTRIC</small><h3>قطعات برقی</h3><p>قطعات و تجهیزات الکتریکی خودرو.</p></div>
-    <div class="activity"><small>04 / GASKET</small><h3>واشر و آب‌بندی</h3><p>محصولات مرتبط با آب‌بندی موتور.</p></div>
-  </div>
-</div>
 </section>
 
-<section class="cooperation">
-<div class="container">
-  <h2>همراه مسیر توسعه آدُر باشید</h2>
-  <p>برای همکاری تجاری و ارتباط با مجموعه، با واحد مدیریت آدُر در ارتباط باشید.</p>
-  <a class="btn" href="tel:09120579460">تماس با مدیریت</a>
-</div>
+<section class="coop">
+  <div class="wrap rv">
+    <h2>همراه مسیر توسعه آدُر باشید</h2>
+    <p>برای همکاری تجاری و ارتباط با مجموعه، با مدیریت آدُر تماس بگیرید.</p>
+    <a class="btn" href="tel:09120579460">تماس با مدیریت</a>
+  </div>
 </section>
 
-<section id="contact">
-<div class="container">
-  <div class="heading"><span>CONTACT US</span><h2>ارتباط با آدُر</h2></div>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <h3>اطلاعات تماس</h3>
-      <div class="contact-item"><strong>دفتر مرکزی</strong><a href="tel:02634006616">02634006616</a></div>
-      <div class="contact-item"><strong>دفتر مرکزی</strong><a href="tel:02634006617">02634006617</a></div>
-      <div class="contact-item"><strong>مدیریت</strong><a href="tel:09120579460">09120579460</a></div>
-      <div class="contact-item"><strong>مدیریت مالی – سامیا چتریزه</strong><a href="tel:09102880699">09102880699</a></div>
-      <div class="contact-item"><strong>امور مالی</strong><a href="tel:09922441134">09922441134</a></div>
-      <div class="contact-item"><strong>آدرس</strong><span>کرج، بلوار چمران، پشت پاساژ رضا، ساختمان آدُر</span></div>
-      <div class="social">
-        <a href="https://instagram.com/ADOR_AUTOPARTS" target="_blank">اینستاگرام</a>
-        <a href="https://t.me/adorautoparts" target="_blank">تلگرام</a>
-        <a href="https://rubika.ir/adorpart" target="_blank">روبیکا</a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-h"><h2>ارتباط با آدُر</h2></div>
+      <div class="ci"><strong>دفتر مرکزی</strong><a href="tel:02634006616" dir="ltr">02634006616</a></div>
+      <div class="ci"><strong>دفتر مرکزی</strong><a href="tel:02634006617" dir="ltr">02634006617</a></div>
+      <div class="ci"><strong>مدیریت</strong><a href="tel:09120579460" dir="ltr">09120579460</a></div>
+      <div class="ci"><strong>مدیریت مالی – سامیا چتریزه</strong><a href="tel:09102880699" dir="ltr">09102880699</a></div>
+      <div class="ci"><strong>امور مالی</strong><a href="tel:09922441134" dir="ltr">09922441134</a></div>
+      <div class="ci addr"><strong>آدرس</strong><span>کرج، بلوار چمران، پشت پاساژ رضا، ساختمان آدُر</span></div>
+      <div class="soc">
+        <a href="https://instagram.com/ADOR_AUTOPARTS" target="_blank" rel="noopener">اینستاگرام</a>
+        <a href="https://t.me/adorautoparts" target="_blank" rel="noopener">تلگرام</a>
+        <a href="https://rubika.ir/adorpart" target="_blank" rel="noopener">روبیکا</a>
       </div>
     </div>
-    <div class="contact-box">
+    <div class="cbox rv">
       <h3>آدُر پارت</h3>
-      <p>فراتر از یک صنعت؛ در مسیر توسعه، همکاری و گسترش فعالیت‌های مرتبط با صنعت قطعات خودرو.</p>
-      <p>برای ارتباط مستقیم با مجموعه می‌توانید با دفتر مرکزی تماس بگیرید.</p>
+      <p>برای ارتباط مستقیم با مجموعه و هماهنگی همکاری تجاری، با دفتر مرکزی تماس بگیرید.</p>
       <a class="btn" href="tel:02634006616">تماس با دفتر مرکزی</a>
     </div>
   </div>
-</div>
 </section>
-
 </main>
 
 <footer>
-<div class="container footer">
-  <strong>ADOR <span>PART</span></strong>
-  <p>آدُر پارت | آدُر فراتر از یک صنعت</p>
-  <p>تمامی حقوق متعلق به مجموعه آدُر است.</p>
-</div>
+  <div class="wrap foot">
+    <strong>ADOR <span>PART</span></strong>
+    <p>آدُر فراتر از یک صنعت</p>
+    <p>تمامی حقوق متعلق به مجموعه آدُر است.</p>
+  </div>
 </footer>
 
+<a class="callfab" href="tel:02634006616" aria-label="تماس با دفتر مرکزی">✆</a>
+
+<script>
+(function(){
+  var body=document.body, intro=document.getElementById('intro');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen=false;
+  try{seen=sessionStorage.getItem('ador-intro')==='1'}catch(e){}
+
+  /* letters of the intro word */
+  var w=document.getElementById('word'), t='ADOR PART';
+  for(var i=0;i<t.length;i++){
+    var s=document.createElement('span');
+    s.textContent=t[i]===' '?'\u00A0':t[i];
+    if(i>=5)s.className='o';
+    s.style.animationDelay=(0.9+i*0.09)+'s';
+    w.appendChild(s);
+  }
+
+  var finished=false;
+  function finish(){
+    if(finished)return; finished=true;
+    intro.classList.add('open');
+    body.classList.remove('lock');
+    setTimeout(function(){body.classList.add('go')},350);
+    setTimeout(function(){intro.remove()},1500);
+    try{sessionStorage.setItem('ador-intro','1')}catch(e){}
+  }
+
+  if(reduce||seen){
+    intro.remove(); body.classList.remove('lock'); body.classList.add('go');
+  }else{
+    var bar=document.getElementById('bar'), pct=document.getElementById('pct');
+    var start=null, dur=3000;
+    function tick(ts){
+      if(finished)return;
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/dur,1), e=1-Math.pow(1-p,3);
+      bar.style.width=(e*100)+'%';
+      pct.textContent=Math.round(e*100)+'%';
+      if(p<1)requestAnimationFrame(tick); else setTimeout(finish,250);
+    }
+    requestAnimationFrame(tick);
+    document.getElementById('skip').addEventListener('click',finish);
+    setTimeout(finish,6000); /* safety */
+  }
+
+  /* mobile menu */
+  var menu=document.getElementById('menu'), links=document.getElementById('links');
+  menu.addEventListener('click',function(){
+    var o=links.classList.toggle('open');
+    menu.setAttribute('aria-expanded',o);
+    menu.setAttribute('aria-label',o?'بستن منو':'باز کردن منو');
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+  });
+
+  /* reveal on scroll */
+  var items=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+    },{threshold:.15});
+    items.forEach(function(el){io.observe(el)});
+  }else{items.forEach(function(el){el.classList.add('in')})}
+
+  /* subtle parallax on hero image (desktop only) */
+  var leo=document.getElementById('leo');
+  if(!reduce&&window.matchMedia('(hover:hover)').matches){
+    document.querySelector('.hero').addEventListener('mousemove',function(e){
+      var x=(e.clientX/window.innerWidth-.5)*16, y=(e.clientY/window.innerHeight-.5)*12;
+      leo.style.transform='translate('+x+'px,'+y+'px)';
+    });
+  }
+})();
+</script>
 </body>
 </html>
