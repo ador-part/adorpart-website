@@ -36,20 +36,19 @@ section{padding:96px 0}
 .btn.ghost{background:transparent;border-color:rgba(255,255,255,.7)}
 .btn.ghost:hover{background:#fff;color:var(--deep)}
 @keyframes spin{to{transform:rotate(360deg)}}
-#sp{position:fixed;top:0;right:0;height:3px;width:calc(var(--sp,0)*100%);background:var(--orange);z-index:1000}
+#sp{position:fixed;top:0;inset-inline-start:0;height:3px;width:calc(var(--sp,0)*100%);background:var(--orange);z-index:1000}
 
-/* ===== INTRO ===== */
+/* INTRO */
 #intro{position:fixed;inset:0;z-index:999;color:#fff;overflow:hidden}
-#intro .cur{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.1s cubic-bezier(.77,0,.18,1);z-index:0}
+#intro .cur{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
 #intro .cur.l{left:0;background:linear-gradient(90deg,#031c1e,#05393b)}
 #intro .cur.r{right:0;background:linear-gradient(270deg,#031c1e,#05393b)}
 #intro .glow{position:absolute;left:50%;top:48%;width:80vmin;height:80vmin;margin:-40vmin;border-radius:50%;background:radial-gradient(circle,rgba(7,155,152,.5),transparent 65%);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.18);opacity:.7}}
 #intro .road{position:absolute;left:0;right:0;bottom:0;height:34%;background:#021416;border-top:3px solid var(--orange)}
-#intro .road::after,.road2::after{content:"";position:absolute;left:0;right:0;top:50%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 130px)}
-#intro .road::after{animation:dash .3s linear infinite}
+#intro .road::after{content:"";position:absolute;left:0;right:0;top:50%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 130px);animation:dash .3s linear infinite}
 @keyframes dash{to{background-position:-130px 0}}
-.sl{position:absolute;height:2px;width:22vw;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75));animation:sl .5s linear infinite;opacity:.55;transition:opacity .6s}
+.sl{position:absolute;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75));animation:sl .5s linear infinite;opacity:.55;transition:opacity .6s}
 @keyframes sl{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
 #intro.calm .sl{opacity:0}
 .car{position:absolute;left:0;width:min(78vw,420px);direction:ltr}
@@ -65,7 +64,7 @@ section{padding:96px 0}
 @keyframes pose{to{transform:scale(1.18);box-shadow:0 0 80px rgba(53,209,197,.7),0 0 0 6px rgba(242,139,50,.25)}}
 #intro .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .8s 2.65s;z-index:5;pointer-events:none}
 @keyframes flash{20%{opacity:.85}100%{opacity:0}}
-#intro .core{position:absolute;top:4%;left:0;right:0;text-align:center;z-index:4;transition:opacity .5s,transform .8s}
+#intro .core{position:absolute;top:4%;left:0;right:0;text-align:center;z-index:4;transition:opacity .5s}
 #intro .badge{width:62px;height:62px;margin:0 auto 8px;background:#fff;border-radius:50%;padding:6px;box-shadow:0 0 0 6px rgba(242,139,50,.2),0 0 30px rgba(53,209,197,.5)}
 #intro .badge img{width:100%;height:100%;object-fit:contain}
 #intro .word{font-weight:900;font-size:clamp(30px,8vw,66px);letter-spacing:.2em;direction:ltr;line-height:1.2}
@@ -83,21 +82,24 @@ section{padding:96px 0}
 #intro.open .cur.l{transform:translateX(-101%)}
 #intro.open .cur.r{transform:translateX(101%)}
 
-/* ===== HEADER ===== */
+/* HEADER */
 header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:12px}
 .logo img{height:58px;width:auto;max-width:90px;object-fit:contain}
 .logo b{font-size:20px;color:var(--ink);line-height:1.2}
 .logo small{display:block;font-size:11px;letter-spacing:.3em;color:var(--soft);direction:ltr;text-align:right;font-weight:400}
-.links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.links{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
 .links a:not(.btn){position:relative;padding:4px 0}
-.links a:not(.btn)::after{content:"";position:absolute;right:0;bottom:-2px;height:2px;width:0;background:var(--orange);transition:.25s}
+.links a:not(.btn)::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;height:2px;width:0;background:var(--orange);transition:.25s}
 .links a:not(.btn):hover::after{width:100%}
 .links .btn{padding:8px 20px;font-size:14px}
+.lg{background:none;border:1px solid var(--ink);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:4px 12px;cursor:pointer}
+.lg:hover{background:var(--ink);color:#fff}
 .menu{display:none;background:var(--mist);border:0;width:46px;height:46px;font-size:22px;cursor:pointer;color:var(--ink)}
+.nr{display:flex;align-items:center;gap:10px}
 
-/* ===== HERO ===== */
+/* HERO */
 .hero{background:radial-gradient(1000px 500px at 75% 40%,#0a7977 0,transparent 60%),linear-gradient(120deg,#031f21,#064f4e);color:#fff;padding:0;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.03) 60px 61px)}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
@@ -111,65 +113,71 @@ nav{min-height:78px;display:flex;align-items:center;justify-content:space-betwee
 .hero .copy>*{opacity:0;transition:opacity 1s .5s}
 .hero .art{display:grid;place-items:center;opacity:0;transform:scale(1.12);transition:opacity 1.4s .2s,transform 1.8s .2s cubic-bezier(.2,.8,.2,1);position:relative}
 .hero .art::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(242,139,50,.55);animation:spin 18s linear infinite;border-top-color:transparent}
-.hero .art img{width:100%;max-height:560px;object-fit:contain;position:relative;transition:transform .2s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.hero .art img{width:100%;max-height:560px;object-fit:contain;position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
 body.go .hero h1 .ln>span{transform:none}
 body.go .hero .copy>*{opacity:1}
 body.go .hero .art{opacity:1;transform:none}
 
-/* ===== MARQUEE ===== */
+/* MARQUEE */
 .mq{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;direction:ltr;padding:14px 0;font-weight:900;font-size:22px;letter-spacing:.25em}
-.mq div{display:inline-block;animation:mq 22s linear infinite}
+.mq div{display:inline-block;animation:mq 24s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* ===== SHARED ===== */
+/* SHARED */
 .sec-h{max-width:640px;margin-bottom:46px}
 .sec-h h2{font-size:clamp(28px,4.2vw,44px);line-height:1.5;color:var(--ink);font-weight:900}
 .sec-h p{margin-top:10px;color:var(--soft)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 
-/* ===== ABOUT ===== */
+/* ABOUT */
 .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
-.about h2{font-size:clamp(28px,4vw,42px);line-height:1.6;color:var(--ink);font-weight:900;border-right:5px solid var(--orange);padding-right:22px}
+.about h2{font-size:clamp(28px,4vw,42px);line-height:1.6;color:var(--ink);font-weight:900;border-inline-start:5px solid var(--orange);padding-inline-start:22px}
 .about .txt p{font-size:17px;color:#3c5a5a;margin-bottom:18px;max-width:640px}
-.sw{font-size:clamp(21px,2.6vw,28px)!important;font-weight:700;line-height:2}
-.sw span{color:#b9cccb;transition:color .4s}
-.sw span.on{color:var(--ink)}
+.about .txt p:first-child{font-size:21px;color:var(--ink);font-weight:500}
 
-/* ===== RACE SCENE ===== */
-.race{height:340vh;padding:0;background:#031f21}
-.stage{--p:0;--q:0;--f:0;position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(#052e30 0,#0a6b69 58%,#13918d 68%)}
-.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 50% 68%,rgba(242,139,50,.35),transparent 70%)}
-.road2{position:absolute;left:0;right:0;bottom:0;height:32%;background:#021416;border-top:3px solid var(--orange)}
-.road2::after{background-position:calc(var(--p)*-4000px) 0}
-.car2{bottom:9%;width:min(58vw,400px);transform:translateX(calc(-110% + var(--p)*(100vw + 120%)));z-index:3}
-.car2 .wh{animation:none;transform:rotate(calc(var(--p)*3200deg))}
-.leo2{position:absolute;right:6%;bottom:38%;width:min(44vw,300px);opacity:var(--q);transform:translateX(calc((1 - var(--q))*70vw));z-index:2}
-.flag{position:absolute;right:0;bottom:0;height:32%;width:34px;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/34px 34px;opacity:var(--f);z-index:4}
-.cap{position:absolute;top:12%;left:0;right:0;text-align:center;font-size:clamp(28px,6vw,64px);font-weight:900;color:#fff;opacity:0;transform:translateY(24px);transition:.6s;padding:0 16px;z-index:5;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+/* SCENES */
+.race{height:560vh;padding:0;background:#031f21}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(700px 420px at 50% 55%,#0a6b69,#031f21 75%)}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(53,209,197,.06) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(53,209,197,.06) 0 1px,transparent 1px 70px)}
+.cap{position:absolute;top:8%;left:0;right:0;text-align:center;color:#fff;padding:0 16px;opacity:0;transform:translateY(20px);transition:.6s;z-index:3;direction:ltr}
+html[dir=rtl] .cap{direction:rtl}
+.cap b{display:block;font-size:clamp(30px,6vw,60px);font-weight:900;line-height:1.4}
+.cap b em{font-style:normal;color:var(--orange)}
+.cap span{color:#bfe6e2;font-size:clamp(14px,2.4vw,20px)}
 .cap.on{opacity:1;transform:none}
-.cap em{font-style:normal;color:var(--orange)}
+.sc{position:absolute;left:50%;top:55%;width:min(88vw,560px);transform:translate(-50%,-46%);opacity:0;transition:opacity .6s}
+.sc.on{opacity:1}
+.sc svg{width:100%;display:block;overflow:visible}
+.hud{position:absolute;bottom:11%;left:0;right:0;text-align:center;color:#9dc9c5;font-size:13px;letter-spacing:.2em;direction:ltr;z-index:3}
+.dots{position:absolute;bottom:5%;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3}
+.dots i{width:34px;height:4px;background:rgba(255,255,255,.25);transition:.4s}
+.dots i.on{background:var(--orange)}
+.tr{fill:none;stroke:#1d6b69;stroke-width:3;stroke-linecap:round}
+.pu{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round;stroke-dasharray:10 90;animation:pu 1.6s linear infinite;filter:drop-shadow(0 0 4px var(--orange))}
+@keyframes pu{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.nd{fill:#0a3d3f;stroke:#1d6b69;stroke-width:3;transition:.4s}
+.nd.lit{fill:var(--orange);stroke:#ffd2a0;filter:drop-shadow(0 0 12px var(--orange))}
 
-/* ===== IMAGE FEATURES ===== */
+/* IMAGE FEATURES */
 .feat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .feat.mist{background:var(--mist)}
 .feat figure{background:#fff;border:1px solid var(--line);padding:16px;position:relative}
-.feat figure::after{content:"";position:absolute;inset:auto auto -12px -12px;width:46%;height:46%;border-left:4px solid var(--orange);border-bottom:4px solid var(--orange);pointer-events:none}
+.feat figure::after{content:"";position:absolute;left:-12px;bottom:-12px;width:46%;height:46%;border-left:4px solid var(--orange);border-bottom:4px solid var(--orange);pointer-events:none}
 .feat figure img{width:100%;max-height:480px;object-fit:contain;margin:auto;clip-path:inset(0 0 0 100%);transform:scale(1.12);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 1.6s}
 .feat figure.in img{clip-path:inset(0);transform:none}
 .feat h2{font-size:clamp(28px,4vw,40px);line-height:1.6;color:var(--ink);font-weight:900}
 .feat p{margin-top:16px;color:#3c5a5a;max-width:520px}
 .feat.rev .wrap>div{order:2}
 
-/* ===== BRANDS ===== */
+/* BRANDS */
 .brands{background:var(--deep);color:#fff}
 .brands .sec-h h2{color:#fff}.brands .sec-h p{color:#a9cfcb}
-.brow{display:grid;grid-template-columns:90px 1fr 1.2fr;align-items:center;gap:20px;padding:30px 24px;border-top:1px solid rgba(255,255,255,.16);position:relative;transform:translateX(70px)}
-.brow.rv.in{transform:none}
-.brow.rv{transition:opacity .8s,transform .8s,background .3s}
+.brow{display:grid;grid-template-columns:90px 1fr 1.2fr;align-items:center;gap:20px;padding:30px 24px;border-top:1px solid rgba(255,255,255,.16);position:relative;transform:translateX(70px);opacity:0;transition:opacity .8s,transform .8s,background .3s}
+.brow.in{transform:none;opacity:1}
 .brow:nth-child(2){transition-delay:.12s,.12s,0s}.brow:nth-child(3){transition-delay:.24s,.24s,0s}.brow:nth-child(4){transition-delay:.36s,.36s,0s}
 .brow:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.brow::before{content:"";position:absolute;right:0;top:0;bottom:0;width:0;background:var(--orange);transition:width .3s}
+.brow::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:0;background:var(--orange);transition:width .3s}
 .brow:hover{background:rgba(255,255,255,.06)}
 .brow:hover::before{width:5px}
 .brow .mk{font-size:34px;font-weight:900;color:var(--teal);line-height:1;direction:ltr}
@@ -177,21 +185,45 @@ body.go .hero .art{opacity:1;transform:none}
 .brow .en{direction:ltr;text-align:right;font-size:13px;color:#8fc0bc;letter-spacing:.25em}
 .brow p{color:#c4dfdc;font-size:15px}
 
-/* ===== ACTIVITIES ===== */
+/* ACTIVITIES */
 .act-list{list-style:none;columns:2;column-gap:60px}
 .act-list li{break-inside:avoid;padding:20px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
-.act-list li::before{content:"";flex:none;width:10px;height:10px;background:var(--orange);transform:translateY(-1px) rotate(45deg)}
+.act-list li::before{content:"";flex:none;width:10px;height:10px;background:var(--orange);transform:rotate(45deg)}
 .act-list b{display:block;font-size:19px;color:var(--ink)}
 .act-list span{color:var(--soft);font-size:14px}
 
-/* ===== COOPERATION ===== */
+/* FORMS */
+.fm{display:grid;gap:12px}
+.fm h3{font-size:22px;color:var(--ink);font-weight:900}
+.fm label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--ink)}
+.fm input,.fm select,.fm textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);background:#fff;color:var(--text);width:100%;border-radius:0}
+.fm textarea{min-height:84px;resize:vertical}
+.fm>.btn{justify-self:start}
+.out{margin-top:6px;padding:14px;background:#fff;border:1px dashed var(--teal)}
+.out[hidden]{display:none}
+.out pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:8px 0 12px}
+.oa{display:flex;gap:8px;flex-wrap:wrap}.oa .btn{padding:9px 16px;font-size:13px}
+
+/* COOPERATION */
 .coop{background:linear-gradient(120deg,#079b98,#056d6b);color:#fff;text-align:center;padding:84px 0}
 .coop h2{font-size:clamp(28px,4.2vw,44px);font-weight:900;line-height:1.5}
 .coop p{max-width:560px;margin:14px auto 30px;color:#e3f4f2}
-.coop .btn{background:#fff;color:var(--deep);border-color:#fff}
-.coop .btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.coop .cta{background:#fff;color:var(--deep);border-color:#fff}
+.coop .cta:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.coopf{background:#fff;color:var(--text);max-width:640px;margin:40px auto 0;padding:28px;text-align:start;border-top:5px solid var(--orange)}
 
-/* ===== CONTACT ===== */
+/* WARRANTY */
+.war{background:var(--mist)}
+.war .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.b6{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.b6 b{font-size:72px;line-height:1;color:var(--orange);font-weight:900}
+.b6 span{font-weight:700;color:var(--ink);font-size:18px;line-height:1.7}
+.wc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.wc div{padding:16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);font-weight:700;color:var(--ink)}
+.war ul{padding-inline-start:20px;color:#3c5a5a}.war li{margin-bottom:8px}
+.war .fm{background:#fff;padding:28px;border-top:5px solid var(--orange)}
+
+/* CONTACT */
 .contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}
 .ci{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
 .ci strong{font-size:14px;color:var(--ink);font-weight:500}
@@ -204,10 +236,10 @@ body.go .hero .art{opacity:1;transform:none}
 .cbox{background:var(--mist);padding:40px;border-top:5px solid var(--orange);align-self:start}
 .cbox h3{font-size:26px;color:var(--ink);font-weight:900}
 .cbox p{margin:12px 0 24px;color:#3c5a5a}
-.cbox .btn+.btn{margin-top:10px;background:var(--ink);border-color:var(--ink)}
-.cbox .btn+.btn:hover{background:#fff;color:var(--ink)}
+.cbox .btn+br+.btn{margin-top:10px;background:var(--ink);border-color:var(--ink)}
+.cbox .btn+br+.btn:hover{background:#fff;color:var(--ink)}
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 footer{background:#031f21;color:#fff;padding:34px 0}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .foot strong{font-size:20px;letter-spacing:.14em;direction:ltr}.foot strong span{color:var(--orange)}
@@ -217,17 +249,19 @@ footer{background:#031f21;color:#fff;padding:34px 0}
 #up{display:none;right:16px;background:var(--ink)}
 #up.show{display:grid}
 
-/* ===== RESPONSIVE ===== */
+html[dir=ltr] .logo small,html[dir=ltr] .brow .en{text-align:left}
+
+@media(max-width:1000px){.links{gap:14px;font-size:13px}}
 @media(max-width:900px){
  .hero .wrap{grid-template-columns:1fr;text-align:center;min-height:0;max-height:none;padding:46px 0 36px;gap:10px}
  .hero p{margin-inline:auto}.hero .acts{justify-content:center}
  .hero .art{order:-1}.hero .art img{max-height:340px}
- .about .wrap,.feat .wrap,.contact .wrap{grid-template-columns:1fr;gap:34px}
+ .about .wrap,.feat .wrap,.contact .wrap,.war .wrap{grid-template-columns:1fr;gap:34px}
  .feat.rev .wrap>div{order:0}
  .act-list{columns:1}
  .brow{grid-template-columns:60px 1fr;padding:24px 14px}.brow p{grid-column:1/-1}
 }
-@media(max-width:760px){
+@media(max-width:860px){
  section{padding:64px 0}
  .menu{display:block}
  .links{display:none;position:absolute;top:78px;right:0;left:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:12px 5% 20px;border-bottom:1px solid var(--line);font-size:16px}
@@ -235,10 +269,10 @@ footer{background:#031f21;color:#fff;padding:34px 0}
  .links a:not(.btn){padding:12px 0;border-bottom:1px solid var(--line)}
  .links .btn{margin-top:14px;text-align:center}
  .ci a{font-size:17px}
- .cbox{padding:28px}
+ .cbox,.coopf,.war .fm{padding:22px}
  .callfab{display:grid}
- .car2{width:62vw}.leo2{width:40vw;bottom:42%}
  .mq{font-size:16px}
+ .wc{grid-template-columns:1fr}
  .foot{flex-direction:column;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
@@ -251,7 +285,6 @@ footer{background:#031f21;color:#fff;padding:34px 0}
 <body class="lock">
 <div id="sp"></div>
 
-<!-- INTRO -->
 <div id="intro" aria-hidden="true">
   <div class="cur l"></div><div class="cur r"></div>
   <div class="glow"></div><div class="road"></div>
@@ -269,17 +302,21 @@ footer{background:#031f21;color:#fff;padding:34px 0}
 
 <header>
   <nav class="wrap">
-    <a class="logo" href="#home" aria-label="آدُر پارت، صفحه اصلی">
+    <a class="logo" href="#home" aria-label="ADOR PART">
       <img src="photo_2026-12-21_12-42-29.jpg" alt="لوگوی آدُر">
       <b>آدُر پارت<small>ADOR PART</small></b>
     </a>
-    <button class="menu" id="menu" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="links">☰</button>
-    <div class="links" id="links">
-      <a href="#about">درباره آدُر</a>
-      <a href="#brands">برندها</a>
-      <a href="#activities">حوزه فعالیت</a>
-      <a href="#contact">تماس با ما</a>
-      <a class="btn" href="tel:02634006616">تماس با دفتر</a>
+    <div class="nr">
+      <div class="links" id="links">
+        <a href="#about" data-en="About">درباره آدُر</a>
+        <a href="#brands" data-en="Brands">برندها</a>
+        <a href="#activities" data-en="Activities">حوزه فعالیت</a>
+        <a href="#warranty" data-en="Warranty">گارانتی</a>
+        <a href="#contact" data-en="Contact">تماس با ما</a>
+        <a class="btn" href="tel:02634006616" data-en="Call office">تماس با دفتر</a>
+      </div>
+      <button class="lg" id="lang" type="button" aria-label="Language">EN</button>
+      <button class="menu" id="menu" type="button" aria-label="منو" aria-expanded="false" aria-controls="links">☰</button>
     </div>
   </nav>
 </header>
@@ -289,14 +326,14 @@ footer{background:#031f21;color:#fff;padding:34px 0}
   <video class="bgv" autoplay muted loop playsinline aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="copy">
-      <h1><span class="ln"><span>آدُر</span></span><span class="ln"><span>فراتر از یک صنعت</span></span></h1>
-      <p>مجموعه‌ای فعال در حوزه قطعات خودرو و فعالیت‌های تجاری مرتبط، با نگاهی توسعه‌محور و ارتباطی پایدار با فعالان این صنعت.</p>
+      <h1><span class="ln"><span data-en="ADOR">آدُر</span></span><span class="ln"><span data-en="Beyond an industry">فراتر از یک صنعت</span></span></h1>
+      <p data-en="A company active in auto parts and related trade, with a development-minded vision and lasting relationships with industry players.">مجموعه‌ای فعال در حوزه قطعات خودرو و فعالیت‌های تجاری مرتبط، با نگاهی توسعه‌محور و ارتباطی پایدار با فعالان این صنعت.</p>
       <div class="acts">
-        <a class="btn" href="#brands">برندهای آدُر</a>
-        <a class="btn ghost" href="#contact">ارتباط با ما</a>
+        <a class="btn" href="#brands" data-en="ADOR brands">برندهای آدُر</a>
+        <a class="btn ghost" href="#contact" data-en="Contact us">ارتباط با ما</a>
       </div>
     </div>
-    <div class="art"><img id="leo" src="photo_2026-12-21_12-47-06.jpg" alt="پلنگ آدُر"></div>
+    <div class="art"><img src="photo_2026-12-21_12-47-06.jpg" alt="پلنگ آدُر"></div>
   </div>
 </section>
 
@@ -304,23 +341,49 @@ footer{background:#031f21;color:#fff;padding:34px 0}
 
 <section class="about" id="about">
   <div class="wrap">
-    <h2 class="rv">نگاهی متفاوت به صنعت قطعات خودرو</h2>
-    <div class="txt">
-      <p class="sw" id="sw">آدُر پارت مجموعه‌ای فعال در زمینه قطعات خودرو و فعالیت‌های تجاری مرتبط با این صنعت است؛ با رویکردی توسعه‌محور که مسیرش از قطعه تا برند ادامه دارد.</p>
-      <p class="rv">ما حوزه‌های فعالیت و برندهای خود را گسترش می‌دهیم و تلاش می‌کنیم ارتباطی مؤثر با بازار قطعات خودرو بسازیم.</p>
+    <h2 class="rv" data-en="A different view of the auto parts industry">نگاهی متفاوت به صنعت قطعات خودرو</h2>
+    <div class="txt rv">
+      <p data-en="ADOR PART is active in auto parts and related commercial activities, with a development-oriented approach from parts to brands.">آدُر پارت مجموعه‌ای فعال در زمینه قطعات خودرو و فعالیت‌های تجاری مرتبط با این صنعت است؛ با رویکردی توسعه‌محور که مسیرش از قطعه تا برند ادامه دارد.</p>
+      <p data-en="We expand our fields and brands and aim to build effective ties with the auto parts market.">ما حوزه‌های فعالیت و برندهای خود را گسترش می‌دهیم و تلاش می‌کنیم ارتباطی مؤثر با بازار قطعات خودرو بسازیم.</p>
     </div>
   </div>
 </section>
 
-<!-- RACE SCENE -->
-<section class="race" id="race" aria-label="مسیر توسعه آدُر">
-  <div class="stage" id="stage">
-    <div class="cap on" data-i="0">آدُر؛ <em>در مسیر توسعه</em></div>
-    <div class="cap" data-i="1">چهار برند، <em>یک مسیر</em></div>
-    <div class="cap" data-i="2">آدُر، <em>فراتر از یک صنعت</em></div>
-    <div class="leo2"><div class="lw" style="animation:none"><img src="photo_2026-12-21_12-47-06.jpg" alt="" loading="lazy"></div></div>
-    <div class="road2"></div><div class="flag"></div>
-    <div class="car car2" id="car2"></div>
+<!-- FOUR BRAND SCENES -->
+<section class="race" id="race" aria-label="ADOR brands">
+  <div class="stage">
+    <div class="cap"><b data-en="ADOR <em>PART</em>">آدُر <em>پارت</em></b><span data-en="Auto parts and products">قطعات و محصولات خودرو</span></div>
+    <div class="cap"><b data-en="ADOR <em>LENT</em>">آدُر <em>لنت</em></b><span data-en="Brake system products">محصولات سیستم ترمز</span></div>
+    <div class="cap"><b data-en="ADOR <em>ELECTRONIC</em>">آدُر <em>الکترونیک</em></b><span data-en="Automotive electrical parts">قطعات برقی خودرو</span></div>
+    <div class="cap"><b data-en="ADOR <em>GASKET</em>">آدُر <em>واشر</em></b><span data-en="Gasket and engine sealing products">محصولات واشر و آب‌بندی موتور</span></div>
+
+    <div class="sc"><svg id="eng" viewBox="0 0 400 300"></svg></div>
+
+    <div class="sc"><svg viewBox="0 0 400 300">
+      <g id="disc"><circle cx="200" cy="150" r="112" fill="#0d3436"/><circle id="rim" cx="200" cy="150" r="112" fill="none" stroke="#2fb8b0" stroke-width="5"/><circle cx="200" cy="150" r="84" fill="none" stroke="#1d6b69" stroke-width="2"/><circle cx="200" cy="150" r="34" fill="#14494b" stroke="#2fb8b0" stroke-width="2"/></g>
+      <rect x="270" y="96" width="72" height="108" rx="14" fill="#f28b32"/>
+      <rect x="262" y="108" width="12" height="84" fill="#1b1b1b"/>
+      <rect id="padg" x="262" y="108" width="12" height="84" fill="#ffd2a0" opacity="0"/>
+      <g id="spk" stroke="#ffd27a" stroke-width="2" stroke-linecap="round"></g>
+    </svg></div>
+
+    <div class="sc"><svg viewBox="0 0 400 300">
+      <g id="cir"></g>
+      <rect x="150" y="110" width="100" height="80" rx="8" fill="#0a3d3f" stroke="#35d1c5" stroke-width="3"/>
+      <text x="200" y="158" text-anchor="middle" fill="#cfe8e6" font-size="22" font-weight="700" font-family="sans-serif" letter-spacing="3">ECU</text>
+    </svg></div>
+
+    <div class="sc"><svg viewBox="0 0 400 300">
+      <rect x="60" y="200" width="280" height="70" fill="#14494b" stroke="#2fb8b0" stroke-width="2"/>
+      <g fill="#031f21"><rect x="80" y="200" width="44" height="34"/><rect x="150" y="200" width="44" height="34"/><rect x="220" y="200" width="44" height="34"/><rect x="290" y="200" width="44" height="34"/></g>
+      <g id="gk"><rect x="60" y="192" width="280" height="8" fill="#f28b32"/></g>
+      <g id="hd"><rect x="60" y="120" width="280" height="70" fill="#0a6b69" stroke="#35d1c5" stroke-width="2"/><rect x="90" y="98" width="220" height="22" fill="#0a4a4a" stroke="#35d1c5" stroke-width="2"/><g fill="#031f21"><rect x="80" y="170" width="44" height="20"/><rect x="150" y="170" width="44" height="20"/><rect x="220" y="170" width="44" height="20"/><rect x="290" y="170" width="44" height="20"/></g></g>
+      <g id="bl"></g>
+      <rect id="seal" x="54" y="188" width="292" height="16" rx="8" fill="none" stroke="#f28b32" stroke-width="3" opacity="0" style="filter:drop-shadow(0 0 8px #f28b32)"/>
+    </svg></div>
+
+    <div id="hud" class="hud"></div>
+    <div class="dots"><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -328,8 +391,8 @@ footer{background:#031f21;color:#fff;padding:34px 0}
   <div class="wrap">
     <figure class="rv"><img src="photo_2026-12-21_12-48-53.jpg" alt="آدُر، پشتوانه‌ای بزرگ" loading="lazy"></figure>
     <div class="rv">
-      <h2>آدُر، پشتوانه‌ای بزرگ</h2>
-      <p>پشت هر مسیر توسعه، تلاش، برنامه‌ریزی، تجربه و همکاری قرار دارد. آدُر با تکیه بر همین رویکرد، مسیری پایدار در صنعت قطعات خودرو می‌سازد.</p>
+      <h2 data-en="ADOR, a great backbone">آدُر، پشتوانه‌ای بزرگ</h2>
+      <p data-en="Behind every path of growth stand effort, planning, experience and cooperation. ADOR builds a lasting path in the auto parts industry on this approach.">پشت هر مسیر توسعه، تلاش، برنامه‌ریزی، تجربه و همکاری قرار دارد. آدُر با تکیه بر همین رویکرد، مسیری پایدار در صنعت قطعات خودرو می‌سازد.</p>
     </div>
   </div>
 </section>
@@ -337,8 +400,8 @@ footer{background:#031f21;color:#fff;padding:34px 0}
 <section class="feat rev">
   <div class="wrap">
     <div class="rv">
-      <h2>پیشرو در جلب رضایت مصرف‌کننده</h2>
-      <p>اعتماد مشتریان و همراهی فعالان بازار از مهم‌ترین ارزش‌های آدُر است. هدف ما تجربه‌ای حرفه‌ای و ارتباطی ماندگار با مشتریان و همکاران تجاری است.</p>
+      <h2 data-en="Leading in customer satisfaction">پیشرو در جلب رضایت مصرف‌کننده</h2>
+      <p data-en="Customer trust and the support of market players are among ADOR's most important values. Our goal is a professional experience and lasting ties with customers and trade partners.">اعتماد مشتریان و همراهی فعالان بازار از مهم‌ترین ارزش‌های آدُر است. هدف ما تجربه‌ای حرفه‌ای و ارتباطی ماندگار با مشتریان و همکاران تجاری است.</p>
     </div>
     <figure class="rv"><img src="photo_2026-12-21_12-53-06.jpg" alt="آدُر پیشرو در جلب رضایت مصرف‌کننده" loading="lazy"></figure>
   </div>
@@ -346,58 +409,103 @@ footer{background:#031f21;color:#fff;padding:34px 0}
 
 <section class="brands" id="brands">
   <div class="wrap">
-    <div class="sec-h rv"><h2>برندهای آدُر</h2><p>چهار برند، چهار حوزه از قطعات خودرو.</p></div>
+    <div class="sec-h rv"><h2 data-en="ADOR brands">برندهای آدُر</h2><p data-en="Four brands, four areas of auto parts.">چهار برند، چهار حوزه از قطعات خودرو.</p></div>
     <div>
-      <div class="brow rv"><div class="mk">01</div><div><h3>آدُر پارت</h3><div class="en">ADOR PART</div></div><p>قطعات و محصولات خودرو</p></div>
-      <div class="brow rv"><div class="mk">02</div><div><h3>آدُر لنت</h3><div class="en">ADOR LENT</div></div><p>محصولات سیستم ترمز</p></div>
-      <div class="brow rv"><div class="mk">03</div><div><h3>آدُر الکترونیک</h3><div class="en">ADOR ELECTRONIC</div></div><p>قطعات برقی خودرو</p></div>
-      <div class="brow rv"><div class="mk">04</div><div><h3>آدُر واشر</h3><div class="en">ADOR GASKET</div></div><p>محصولات واشر و آب‌بندی موتور</p></div>
+      <div class="brow"><div class="mk">01</div><div><h3 data-en="ADOR PART">آدُر پارت</h3><div class="en">ADOR PART</div></div><p data-en="Auto parts and products">قطعات و محصولات خودرو</p></div>
+      <div class="brow"><div class="mk">02</div><div><h3 data-en="ADOR LENT">آدُر لنت</h3><div class="en">ADOR LENT</div></div><p data-en="Brake system products">محصولات سیستم ترمز</p></div>
+      <div class="brow"><div class="mk">03</div><div><h3 data-en="ADOR ELECTRONIC">آدُر الکترونیک</h3><div class="en">ADOR ELECTRONIC</div></div><p data-en="Automotive electrical parts">قطعات برقی خودرو</p></div>
+      <div class="brow"><div class="mk">04</div><div><h3 data-en="ADOR GASKET">آدُر واشر</h3><div class="en">ADOR GASKET</div></div><p data-en="Gasket and engine sealing products">محصولات واشر و آب‌بندی موتور</p></div>
     </div>
   </div>
 </section>
 
 <section id="activities">
   <div class="wrap">
-    <div class="sec-h rv"><h2>حوزه‌های فعالیت</h2></div>
+    <div class="sec-h rv"><h2 data-en="Fields of activity">حوزه‌های فعالیت</h2></div>
     <ul class="act-list rv">
-      <li><div><b>قطعات موتوری</b><span>قطعات و محصولات مرتبط با موتور خودرو</span></div></li>
-      <li><div><b>سیستم ترمز</b><span>محصولات و قطعات سیستم ترمز</span></div></li>
-      <li><div><b>قطعات برقی خودرو</b><span>قطعات و تجهیزات الکتریکی</span></div></li>
-      <li><div><b>واشر و آب‌بندی موتور</b><span>محصولات آب‌بندی موتور</span></div></li>
-      <li><div><b>فعالیت‌های تجاری و تأمین قطعات</b><span>تأمین و عرضه قطعات خودرو</span></div></li>
+      <li><div><b data-en="Engine parts">قطعات موتوری</b><span data-en="Parts and products related to the car engine">قطعات و محصولات مرتبط با موتور خودرو</span></div></li>
+      <li><div><b data-en="Brake system">سیستم ترمز</b><span data-en="Brake system products and parts">محصولات و قطعات سیستم ترمز</span></div></li>
+      <li><div><b data-en="Automotive electrical parts">قطعات برقی خودرو</b><span data-en="Electrical parts and equipment">قطعات و تجهیزات الکتریکی</span></div></li>
+      <li><div><b data-en="Gaskets and engine sealing">واشر و آب‌بندی موتور</b><span data-en="Engine sealing products">محصولات آب‌بندی موتور</span></div></li>
+      <li><div><b data-en="Trade and parts supply">فعالیت‌های تجاری و تأمین قطعات</b><span data-en="Supply and offering of auto parts">تأمین و عرضه قطعات خودرو</span></div></li>
     </ul>
   </div>
 </section>
 
-<section class="coop">
-  <div class="wrap rv">
-    <h2>همراه مسیر توسعه آدُر باشید</h2>
-    <p>برای همکاری تجاری و ارتباط با مجموعه، با مدیریت آدُر تماس بگیرید.</p>
-    <a class="btn" href="tel:09120579460">تماس با مدیریت</a>
+<section class="coop" id="coop">
+  <div class="wrap">
+    <h2 data-en="Join ADOR's development path">همراه مسیر توسعه آدُر باشید</h2>
+    <p data-en="For business cooperation and contact, reach ADOR's management.">برای همکاری تجاری و ارتباط با مجموعه، با مدیریت آدُر تماس بگیرید.</p>
+    <a class="btn cta" href="tel:09120579460" data-en="Call management">تماس با مدیریت</a>
+    <form class="fm coopf" data-t="درخواست همکاری" data-te="Cooperation request">
+      <h3 data-en="Cooperation request">درخواست همکاری</h3>
+      <label><span data-en="Full name">نام و نام خانوادگی</span><input required autocomplete="name"></label>
+      <label><span data-en="Phone">شماره تماس</span><input type="tel" inputmode="tel" required autocomplete="tel"></label>
+      <label><span data-en="City / company">شهر / نام شرکت</span><input></label>
+      <label><span data-en="Type of cooperation">نوع همکاری</span><select><option data-en="Business cooperation">همکاری تجاری</option><option data-en="Bulk purchase">خرید عمده</option><option data-en="Other">سایر</option></select></label>
+      <label><span data-en="Message">توضیحات</span><textarea></textarea></label>
+      <button class="btn" type="submit" data-en="Prepare request">آماده‌سازی درخواست</button>
+      <div class="out" hidden>
+        <div data-en="Send the message below to management:">پیام زیر را برای مدیریت ارسال کنید:</div>
+        <pre></pre>
+        <div class="oa"><a class="btn sms" href="#" data-en="Send SMS">ارسال پیامک</a><a class="btn tg" href="#" target="_blank" rel="noopener" data-en="Send via Telegram">ارسال در تلگرام</a><button class="btn cp" type="button" data-en="Copy text">کپی متن</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="war" id="warranty">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-h"><h2 data-en="Warranty and support">گارانتی و پشتیبانی</h2></div>
+      <div class="b6"><b data-en="6">۶</b><span data-en="months<br>ADOR product warranty">ماه<br>گارانتی محصولات آدُر</span></div>
+      <div class="wc"><div data-en="ADOR brake pads">لنت ترمز آدُر</div><div data-en="ADOR head gasket">واشر سرسیلندر آدُر</div></div>
+      <!-- شرایط دقیق گارانتی لنت و واشر سرسیلندر را اینجا به لیست اضافه کنید -->
+      <ul>
+        <li data-en="ADOR products carry a 6-month warranty.">مدت گارانتی محصولات آدُر ۶ ماه است.</li>
+        <li data-en="To request warranty for brake pads or head gaskets, enter the product and purchase details in the form.">برای ثبت درخواست گارانتی لنت یا واشر سرسیلندر، مشخصات محصول و خرید را در فرم وارد کنید.</li>
+        <li data-en="Your request is sent as a message to ADOR management.">درخواست شما به‌صورت پیام برای مدیریت آدُر ارسال می‌شود.</li>
+      </ul>
+    </div>
+    <form class="fm rv" data-t="درخواست گارانتی" data-te="Warranty request">
+      <h3 data-en="Warranty request">ثبت درخواست گارانتی</h3>
+      <label><span data-en="Full name">نام و نام خانوادگی</span><input required autocomplete="name"></label>
+      <label><span data-en="Phone">شماره تماس</span><input type="tel" inputmode="tel" required autocomplete="tel"></label>
+      <label><span data-en="Product">محصول</span><select><option data-en="ADOR brake pads">لنت ترمز آدُر</option><option data-en="ADOR head gasket">واشر سرسیلندر آدُر</option><option data-en="Other">سایر</option></select></label>
+      <label><span data-en="Car and model">خودرو و مدل</span><input></label>
+      <label><span data-en="Purchase date / invoice no.">تاریخ خرید / شمارهٔ فاکتور</span><input></label>
+      <label><span data-en="Problem description">شرح مشکل</span><textarea></textarea></label>
+      <button class="btn" type="submit" data-en="Prepare request">آماده‌سازی درخواست</button>
+      <div class="out" hidden>
+        <div data-en="Send the message below to management:">پیام زیر را برای مدیریت ارسال کنید:</div>
+        <pre></pre>
+        <div class="oa"><a class="btn sms" href="#" data-en="Send SMS">ارسال پیامک</a><a class="btn tg" href="#" target="_blank" rel="noopener" data-en="Send via Telegram">ارسال در تلگرام</a><button class="btn cp" type="button" data-en="Copy text">کپی متن</button></div>
+      </div>
+    </form>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="rv">
-      <div class="sec-h"><h2>ارتباط با آدُر</h2></div>
-      <div class="ci"><strong>دفتر مرکزی</strong><a href="tel:02634006616" dir="ltr">02634006616</a></div>
-      <div class="ci"><strong>دفتر مرکزی</strong><a href="tel:02634006617" dir="ltr">02634006617</a></div>
-      <div class="ci"><strong>مدیریت</strong><a href="tel:09120579460" dir="ltr">09120579460</a></div>
-      <div class="ci"><strong>مدیریت مالی – سامیا چتریزه</strong><a href="tel:09102880699" dir="ltr">09102880699</a></div>
-      <div class="ci"><strong>امور مالی</strong><a href="tel:09922441134" dir="ltr">09922441134</a></div>
-      <div class="ci addr"><strong>آدرس</strong><span>کرج، بلوار چمران، پشت پاساژ رضا، ساختمان آدُر</span></div>
+      <div class="sec-h"><h2 data-en="Contact ADOR">ارتباط با آدُر</h2></div>
+      <div class="ci"><strong data-en="Head office">دفتر مرکزی</strong><a href="tel:02634006616" dir="ltr">02634006616</a></div>
+      <div class="ci"><strong data-en="Head office">دفتر مرکزی</strong><a href="tel:02634006617" dir="ltr">02634006617</a></div>
+      <div class="ci"><strong data-en="Management">مدیریت</strong><a href="tel:09120579460" dir="ltr">09120579460</a></div>
+      <div class="ci"><strong data-en="Financial management – سامیا چتریزه">مدیریت مالی – سامیا چتریزه</strong><a href="tel:09102880699" dir="ltr">09102880699</a></div>
+      <div class="ci"><strong data-en="Finance">امور مالی</strong><a href="tel:09922441134" dir="ltr">09922441134</a></div>
+      <div class="ci addr"><strong data-en="Address">آدرس</strong><span data-en="Karaj, Chamran Blvd, behind Reza Passage, ADOR building">کرج، بلوار چمران، پشت پاساژ رضا، ساختمان آدُر</span></div>
       <div class="soc">
-        <a href="https://instagram.com/ADOR_AUTOPARTS" target="_blank" rel="noopener">اینستاگرام</a>
-        <a href="https://t.me/adorautoparts" target="_blank" rel="noopener">تلگرام</a>
-        <a href="https://rubika.ir/adorpart" target="_blank" rel="noopener">روبیکا</a>
+        <a href="https://instagram.com/ADOR_AUTOPARTS" target="_blank" rel="noopener" data-en="Instagram">اینستاگرام</a>
+        <a href="https://t.me/adorautoparts" target="_blank" rel="noopener" data-en="Telegram">تلگرام</a>
+        <a href="https://rubika.ir/adorpart" target="_blank" rel="noopener" data-en="Rubika">روبیکا</a>
       </div>
     </div>
     <div class="cbox rv">
-      <h3>آدُر پارت</h3>
-      <p>برای ارتباط مستقیم با مجموعه و هماهنگی همکاری تجاری، با دفتر مرکزی تماس بگیرید یا مسیر رسیدن به ساختمان آدُر را ببینید.</p>
-      <a class="btn" href="tel:02634006616">تماس با دفتر مرکزی</a><br>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=کرج+بلوار+چمران+پاساژ+رضا" target="_blank" rel="noopener">مسیریابی روی نقشه</a>
+      <h3>ADOR PART</h3>
+      <p data-en="For direct contact and trade cooperation, call the head office or see the route to ADOR's building.">برای ارتباط مستقیم با مجموعه و هماهنگی همکاری تجاری، با دفتر مرکزی تماس بگیرید یا مسیر رسیدن به ساختمان آدُر را ببینید.</p>
+      <a class="btn" href="tel:02634006616" data-en="Call head office">تماس با دفتر مرکزی</a><br>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=کرج+بلوار+چمران+پاساژ+رضا" target="_blank" rel="noopener" data-en="Directions on map">مسیریابی روی نقشه</a>
     </div>
   </div>
 </section>
@@ -406,141 +514,186 @@ footer{background:#031f21;color:#fff;padding:34px 0}
 <footer>
   <div class="wrap foot">
     <strong>ADOR <span>PART</span></strong>
-    <p>آدُر فراتر از یک صنعت</p>
-    <p>تمامی حقوق متعلق به مجموعه آدُر است.</p>
+    <p data-en="ADOR – beyond an industry">آدُر فراتر از یک صنعت</p>
+    <p data-en="All rights reserved to the ADOR group.">تمامی حقوق متعلق به مجموعه آدُر است.</p>
   </div>
 </footer>
 
-<a class="callfab" href="tel:02634006616" aria-label="تماس با دفتر مرکزی">✆</a>
-<button id="up" type="button" aria-label="بازگشت به بالا">↑</button>
+<a class="callfab" href="tel:02634006616" aria-label="Call">✆</a>
+<button id="up" type="button" aria-label="Top">↑</button>
 
 <script>
 (function(){
-  var body=document.body, intro=document.getElementById('intro');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen=false;
-  try{seen=sessionStorage.getItem('ador-intro')==='1'}catch(e){}
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var body=document.body,intro=$('#intro'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false,SS=window.sessionStorage;
+  try{seen=SS.getItem('ai')==='1'}catch(e){}
+  function cl(v){return Math.max(0,Math.min(1,v))}
 
-  /* car drawing (side view), used in intro and scroll scene */
+  /* ===== intro car ===== */
   function wheel(x){return '<g class="wh" style="transform-origin:'+x+'px 70px"><circle cx="'+x+'" cy="70" r="17" fill="#0b0f10"/><circle cx="'+x+'" cy="70" r="8" fill="#cfe8e6"/><path d="M'+x+' 55V85M'+(x-15)+' 70H'+(x+15)+'" stroke="#5d8" stroke-width="3"/></g>'}
-  var CAR='<svg viewBox="0 0 420 90" xmlns="http://www.w3.org/2000/svg"><polygon points="292,50 420,28 420,80 292,58" fill="rgba(255,244,200,.28)"/><path d="M10 64L14 50Q16 44 30 42L88 36L118 14Q124 9 136 9L192 9Q204 9 212 17L236 38L272 44Q292 48 292 62L292 68L10 68Z" fill="#079b98"/><path d="M100 36L124 17L186 17L210 36Z" fill="#06292b"/><rect x="10" y="57" width="282" height="4" fill="#f28b32"/><rect x="278" y="48" width="14" height="6" fill="#fff"/>'+wheel(70)+wheel(234)+'</svg>';
-  document.getElementById('car1').innerHTML=CAR;
-  document.getElementById('car2').innerHTML=CAR;
-
-  function lines(box,n){
-    for(var i=0;i<n;i++){
-      var l=document.createElement('i');l.className='sl';
-      l.style.top=(10+Math.random()*58)+'%';
-      l.style.animationDuration=(.35+Math.random()*.5)+'s';
-      l.style.animationDelay=(-Math.random())+'s';
-      l.style.width=(12+Math.random()*20)+'vw';
-      box.insertBefore(l,box.firstChild);
-    }
-  }
-  lines(intro,12);
-  lines(document.getElementById('stage'),8);
-
-  /* intro word */
-  var w=document.getElementById('word'), t='ADOR PART';
-  for(var i=0;i<t.length;i++){
-    var s=document.createElement('span');
-    s.textContent=t[i]===' '?'\u00A0':t[i];
-    if(i>=5)s.className='o';
-    s.style.animationDelay=(2.9+i*.08)+'s';
-    w.appendChild(s);
-  }
-
-  var finished=false;
-  function finish(){
-    if(finished)return; finished=true;
-    intro.classList.add('open');
-    body.classList.remove('lock');
-    setTimeout(function(){body.classList.add('go')},350);
-    setTimeout(function(){intro.remove()},1500);
-    try{sessionStorage.setItem('ador-intro','1')}catch(e){}
-  }
-
-  if(reduce||seen){
-    intro.remove(); body.classList.remove('lock'); body.classList.add('go');
-  }else{
-    var bar=document.getElementById('bar'), pct=document.getElementById('pct');
-    var start=null, dur=5200;
+  $('#car1').innerHTML='<svg viewBox="0 0 420 90" xmlns="http://www.w3.org/2000/svg"><polygon points="292,50 420,28 420,80 292,58" fill="rgba(255,244,200,.28)"/><path d="M10 64L14 50Q16 44 30 42L88 36L118 14Q124 9 136 9L192 9Q204 9 212 17L236 38L272 44Q292 48 292 62L292 68L10 68Z" fill="#079b98"/><path d="M100 36L124 17L186 17L210 36Z" fill="#06292b"/><rect x="10" y="57" width="282" height="4" fill="#f28b32"/><rect x="278" y="48" width="14" height="6" fill="#fff"/>'+wheel(70)+wheel(234)+'</svg>';
+  for(var i=0;i<12;i++){var l=document.createElement('i');l.className='sl';l.style.cssText='top:'+(10+Math.random()*58)+'%;width:'+(12+Math.random()*20)+'vw;animation-duration:'+(.35+Math.random()*.5)+'s;animation-delay:'+(-Math.random())+'s';intro.insertBefore(l,intro.firstChild)}
+  var w=$('#word'),t='ADOR PART';
+  for(i=0;i<t.length;i++){var s=document.createElement('span');s.textContent=t[i]===' '?'\u00A0':t[i];if(i>=5)s.className='o';s.style.animationDelay=(2.9+i*.08)+'s';w.appendChild(s)}
+  var fin=false;
+  function finish(){if(fin)return;fin=true;intro.classList.add('open');body.classList.remove('lock');setTimeout(function(){body.classList.add('go')},350);setTimeout(function(){intro.remove()},1500);try{SS.setItem('ai','1')}catch(e){}}
+  if(reduce||seen){intro.remove();body.classList.remove('lock');body.classList.add('go')}
+  else{
+    var bar=$('#bar'),pct=$('#pct'),st=null;
     setTimeout(function(){intro.classList.add('calm')},2700);
-    function tick(ts){
-      if(finished)return;
-      if(!start)start=ts;
-      var p=Math.min((ts-start)/dur,1);
-      bar.style.width=(p*100)+'%';
-      pct.textContent=Math.round(p*100)+'%';
-      if(p<1)requestAnimationFrame(tick); else setTimeout(finish,300);
-    }
-    requestAnimationFrame(tick);
-    document.getElementById('skip').addEventListener('click',finish);
-    setTimeout(finish,8500);
+    (function tick(ts){if(fin)return;if(!st)st=ts;var p=Math.min((ts-st)/5200,1);bar.style.width=(p*100)+'%';pct.textContent=Math.round(p*100)+'%';if(p<1)requestAnimationFrame(tick);else setTimeout(finish,300)})(performance.now());
+    $('#skip').addEventListener('click',finish);setTimeout(finish,8500);
   }
 
-  /* mobile menu */
-  var menu=document.getElementById('menu'), links=document.getElementById('links');
-  menu.addEventListener('click',function(){
-    var o=links.classList.toggle('open');
-    menu.setAttribute('aria-expanded',o);
-    menu.setAttribute('aria-label',o?'بستن منو':'باز کردن منو');
-  });
-  links.addEventListener('click',function(e){
-    if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}
-  });
+  /* ===== menu ===== */
+  var menu=$('#menu'),links=$('#links');
+  menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+  links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
-  /* reveal on scroll */
-  var items=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
-    },{threshold:.15});
-    items.forEach(function(el){io.observe(el)});
-  }else{items.forEach(function(el){el.classList.add('in')})}
+  /* ===== reveal ===== */
+  var items=$$('.rv,.brow');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});items.forEach(function(el){io.observe(el)})}
+  else items.forEach(function(el){el.classList.add('in')});
 
-  /* word-by-word text reveal */
-  var sw=document.getElementById('sw'), words=sw.textContent.trim().split(/\s+/);
-  sw.innerHTML=words.map(function(x){return '<span>'+x+'</span>'}).join(' ');
-  var wsp=sw.querySelectorAll('span');
-
-  /* scroll-driven scenes */
-  var stage=document.getElementById('stage'), race=document.getElementById('race'), caps=stage.querySelectorAll('.cap');
-  var up=document.getElementById('up'), spb=document.getElementById('sp'), ticking=false;
-  function clamp(v){return Math.max(0,Math.min(1,v))}
-  function update(){
-    ticking=false;
-    var vh=window.innerHeight, y=window.pageYOffset;
-    var dh=document.documentElement.scrollHeight-vh;
-    spb.style.setProperty('--sp',dh>0?y/dh:0);
-    up.classList.toggle('show',y>900);
-    /* race */
-    var r=race.getBoundingClientRect();
-    var p=clamp(-r.top/(r.height-vh));
-    stage.style.setProperty('--p',p);
-    stage.style.setProperty('--q',clamp((p-.25)/.3));
-    stage.style.setProperty('--f',clamp((p-.82)/.12));
-    var idx=p<.34?0:p<.67?1:2;
-    caps.forEach(function(c,i){c.classList.toggle('on',i===idx)});
-    /* words */
-    var a=sw.getBoundingClientRect();
-    var wp=clamp((vh*.85-a.top)/(vh*.55));
-    var n=Math.round(wp*wsp.length);
-    for(var i=0;i<wsp.length;i++){wsp[i].classList.toggle('on',i<n)}
+  /* ===== language ===== */
+  var lb=$('#lang');
+  function setLang(l){
+    var d=document.documentElement;d.lang=l;d.dir=l==='en'?'ltr':'rtl';
+    $$('[data-en]').forEach(function(e){if(e.dataset.fa==null)e.dataset.fa=e.innerHTML;e.innerHTML=l==='en'?e.dataset.en:e.dataset.fa});
+    lb.textContent=l==='en'?'FA':'EN';
+    document.title=l==='en'?'ADOR PART | Beyond an industry':'آدُر پارت | آدُر فراتر از یک صنعت';
+    try{SS.setItem('al',l)}catch(x){}
   }
-  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
-  window.addEventListener('resize',update);
-  update();
-  up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  lb.addEventListener('click',function(){setLang(document.documentElement.lang==='en'?'fa':'en')});
+  try{if(SS.getItem('al')==='en')setLang('en')}catch(e){}
 
-  /* subtle parallax on hero image (desktop only) */
-  var leo=document.getElementById('leo');
-  if(!reduce&&window.matchMedia('(hover:hover)').matches){
-    document.querySelector('.hero').addEventListener('mousemove',function(e){
-      var x=(e.clientX/window.innerWidth-.5)*16, y=(e.clientY/window.innerHeight-.5)*12;
-      leo.style.transform='translate('+x+'px,'+y+'px)';
+  /* ===== forms (message via SMS / Telegram share / copy; no server) ===== */
+  $$('.fm').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var en=document.documentElement.lang==='en',lines=[(en?f.dataset.te:f.dataset.t)+' - ADOR'];
+      $$('label',f).forEach(function(lab){
+        var i=$('input,select,textarea',lab);if(!i)return;
+        var v=i.tagName==='SELECT'?i.options[i.selectedIndex].text:i.value.trim();
+        if(v)lines.push($('span',lab).textContent+': '+v);
+      });
+      var txt=lines.join('\n'),o=$('.out',f);
+      $('pre',o).textContent=txt;
+      $('.sms',o).href='sms:09120579460?&body='+encodeURIComponent(txt);
+      $('.tg',o).href='https://t.me/share/url?url='+encodeURIComponent('https://adorpart.ir')+'&text='+encodeURIComponent(txt);
+      o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    $('.cp',f).addEventListener('click',function(){
+      var b=this,old=b.innerHTML,txt=$('pre',f).textContent;
+      function fb(){var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}
+      if(navigator.clipboard){navigator.clipboard.writeText(txt).catch(fb)}else fb();
+      b.textContent=document.documentElement.lang==='en'?'Copied ✓':'کپی شد ✓';
+      setTimeout(function(){b.innerHTML=old},1800);
+    });
+  });
+
+  /* ===== scroll scenes ===== */
+  var NS='http://www.w3.org/2000/svg';
+  function E(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+  var race=$('#race'),caps=$$('.cap'),scs=$$('.sc'),dots=$$('.dots i'),hud=$('#hud');
+  var S={s:0,u:0,ang:0,disc:0,vis:false,init:false};
+
+  /* 1) engine */
+  var eng=$('#eng'),cy=[];
+  [56,152,248,344].forEach(function(x,i){
+    var c={x:x,off:[0,540,180,360][i]};
+    E('rect',{x:x-27,y:84,width:54,height:130,fill:'none',stroke:'#2fb8b0','stroke-width':2},eng);
+    c.ch=E('rect',{x:x-25,y:86,width:50,height:40,fill:'#0b4f58'},eng);
+    c.fl=E('ellipse',{cx:x,cy:100,rx:21,ry:14,fill:'#f28b32',opacity:0,style:'filter:drop-shadow(0 0 10px #ffb26b)'},eng);
+    E('rect',{x:x-31,y:52,width:62,height:32,fill:'#0a4a4a',stroke:'#2fb8b0','stroke-width':2},eng);
+    E('rect',{x:x-31,y:83,width:62,height:3,fill:'#f28b32'},eng);
+    E('line',{x1:x,y1:30,x2:x,y2:52,stroke:'#ddd','stroke-width':4},eng);
+    c.sp=E('circle',{cx:x,cy:90,r:5,fill:'#fff',opacity:0},eng);
+    E('circle',{cx:x,cy:252,r:30,fill:'none',stroke:'#2a7f7c','stroke-width':2},eng);
+    c.rod=E('line',{stroke:'#bfe6e2','stroke-width':6,'stroke-linecap':'round'},eng);
+    c.pi=E('rect',{x:x-25,width:50,height:26,rx:3,fill:'#d7efec'},eng);
+    E('rect',{x:x-25,y:0,width:0,height:0},eng);
+    c.pin=E('circle',{r:7,fill:'#f28b32'},eng);
+    cy.push(c);
+  });
+  E('line',{x1:20,y1:252,x2:380,y2:252,stroke:'#2a7f7c','stroke-width':2,opacity:.5},eng);
+  function drawEng(a){
+    cy.forEach(function(c){
+      var ps=(a+c.off)%720,th=(ps%360)*Math.PI/180,r=30,l=92;
+      var py=252-(r*Math.cos(th)+Math.sqrt(l*l-Math.pow(r*Math.sin(th),2)));
+      var px=c.x+r*Math.sin(th),qy=252-r*Math.cos(th),top=py-13,h=top-86,I=ps<130?1-ps/130:0;
+      c.pi.setAttribute('y',top);
+      c.pin.setAttribute('cx',px);c.pin.setAttribute('cy',qy);
+      c.rod.setAttribute('x1',c.x);c.rod.setAttribute('y1',py);c.rod.setAttribute('x2',px);c.rod.setAttribute('y2',qy);
+      c.ch.setAttribute('height',h);
+      c.ch.setAttribute('fill',ps<180?'#5a3414':ps<360?'#2f4545':ps<540?'#0f6a70':'#0b4f58');
+      c.fl.setAttribute('opacity',I*.95);c.fl.setAttribute('cy',86+h/2);c.fl.setAttribute('ry',Math.max(3,h/2));
+      c.sp.setAttribute('opacity',(ps>706||ps<6)?1:0);
     });
   }
+  drawEng(0);
+
+  /* 2) brake */
+  var disc=$('#disc'),rim=$('#rim'),padg=$('#padg'),spk=$('#spk'),sparks=[];
+  for(i=0;i<12;i++){var an=i*Math.PI/6;E('circle',{cx:200+62*Math.cos(an),cy:150+62*Math.sin(an),r:8,fill:'#031f21'},disc)}
+  for(i=0;i<5;i++){an=i*2*Math.PI/5;E('circle',{cx:200+20*Math.cos(an),cy:150+20*Math.sin(an),r:4,fill:'#2fb8b0'},disc)}
+  for(i=0;i<6;i++)sparks.push(E('line',{x1:262,y1:150,x2:250,y2:150,opacity:0},spk));
+
+  /* 3) electronics */
+  var P=['M150 130H90V60H62','M150 170H90V240H62','M250 130H310V60H338','M250 170H310V240H338','M200 110V48'],N=[[48,60],[48,240],[352,60],[352,240],[200,34]],cir=$('#cir'),nd=[];
+  P.forEach(function(d){E('path',{d:d,class:'tr'},cir)});
+  P.forEach(function(d,k){E('path',{d:d,class:'pu',pathLength:100,style:'animation-delay:'+(-k*.3)+'s'},cir)});
+  N.forEach(function(q){nd.push(E('circle',{cx:q[0],cy:q[1],r:14,class:'nd'},cir))});
+
+  /* 4) gasket */
+  var gk=$('#gk'),hd=$('#hd'),bl=$('#bl'),seal=$('#seal');
+  for(i=0;i<5;i++){var bx=72+i*64;E('rect',{x:bx-5,y:76,width:10,height:100,fill:'#cfe8e6'},bl);E('rect',{x:bx-11,y:68,width:22,height:10,rx:2,fill:'#f28b32'},bl)}
+
+  function frame(dt){
+    if(!S.vis)return;
+    var u=S.u,s=S.s;
+    if(s===0){var sp=150+650*u;S.ang=(S.ang+sp*dt)%720;drawEng(S.ang);hud.textContent=Math.round(800+(sp-150)/650*5200)+' RPM'}
+    else if(s===1){
+      var b=cl((u-.25)/.6),v=520*(1-b);S.disc=(S.disc+v*dt)%360;
+      disc.setAttribute('transform','rotate('+S.disc+' 200 150)');
+      padg.setAttribute('opacity',b*.8);
+      rim.setAttribute('stroke','rgb('+Math.round(47+195*b)+','+Math.round(184-45*b)+','+Math.round(176-126*b)+')');
+      sparks.forEach(function(l){var on=b>.15&&v>25&&Math.random()>.35;l.setAttribute('opacity',on?1:0);if(on){l.setAttribute('x2',262-6-Math.random()*28);l.setAttribute('y2',150+(Math.random()-.5)*80)}});
+    }
+    else if(s===2){var n=Math.floor(u*6);nd.forEach(function(c,k){c.classList.toggle('lit',k<n)})}
+    else{
+      var a=cl(u/.55);a=1-Math.pow(1-a,3);
+      hd.setAttribute('transform','translate(0,'+(-120*(1-a))+')');
+      gk.setAttribute('transform','translate(0,'+(-60*(1-a))+')');
+      var bt=1-Math.pow(1-cl((u-.55)/.25),3);
+      bl.setAttribute('transform','translate(0,'+(-110*(1-bt))+')');
+      seal.setAttribute('opacity',cl((u-.85)/.1));
+    }
+  }
+
+  /* ===== scroll handler ===== */
+  var up=$('#up'),spb=$('#sp'),tk=false;
+  function upd(){
+    tk=false;
+    var vh=innerHeight,y=pageYOffset,dh=document.documentElement.scrollHeight-vh;
+    spb.style.setProperty('--sp',dh>0?y/dh:0);
+    up.classList.toggle('show',y>900);
+    var r=race.getBoundingClientRect(),p=cl(-r.top/(r.height-vh)),sc=Math.min(3,Math.floor(p*4));
+    S.u=p*4-sc;S.vis=r.bottom>0&&r.top<vh;
+    if(sc!==S.s||!S.init){
+      S.s=sc;S.init=true;
+      scs.forEach(function(e,k){e.classList.toggle('on',k===sc)});
+      caps.forEach(function(e,k){e.classList.toggle('on',k===sc)});
+      dots.forEach(function(e,k){e.classList.toggle('on',k===sc)});
+      hud.textContent='';
+    }
+    if(reduce)frame(.016);
+  }
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);
+  upd();
+  up.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+  if(!reduce){var last=0;(function loop(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;frame(dt);requestAnimationFrame(loop)})(0)}
 })();
 </script>
 </body>
