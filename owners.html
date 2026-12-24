@@ -5,75 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>باکس مالکین | آدُر پارت</title>
 <meta name="description" content="معرفی مالکین و مدیران مجموعه آدُر پارت.">
-<meta name="theme-color" content="#052e30">
+<meta name="theme-color" content="#031f21">
 <link rel="icon" href="photo_2026-12-21_12-42-29.jpg">
 <link rel="canonical" href="https://adorpart.ir/owners.html">
 <script>document.documentElement.classList.add('js')</script>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--teal:#079b98;--deep:#052e30;--ink:#0a3d3f;--orange:#f28b32;--mist:#eef6f5;--line:#d8e6e4;--text:#183536;--soft:#5f7a7a}
+:root{--teal:#079b98;--deep:#031f21;--ink:#0a3d3f;--orange:#f28b32;--mist:#eef6f5;--line:#d8e6e4;--text:#183536;--soft:#5f7a7a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--text);line-height:1.9;background:#fff;overflow-x:hidden}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--text);line-height:1.9;background:var(--mist);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .wrap{width:min(1100px,92%);margin:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{50%{transform:translate(40px,-30px) scale(1.15)}}
 
-header{background:#fff;border-bottom:1px solid var(--line)}
-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:12px}
-.logo img{height:56px;width:auto;max-width:86px;object-fit:contain}
+.logo img{height:54px;width:auto;max-width:84px;object-fit:contain}
 .logo b{font-size:20px;color:var(--ink);line-height:1.2}
 .logo small{display:block;font-size:11px;letter-spacing:.3em;color:var(--soft);direction:ltr;text-align:right;font-weight:400}
 .back{border:1px solid var(--ink);color:var(--ink);padding:6px 18px;font-size:14px;font-weight:500;transition:.25s}
 .back:hover{background:var(--ink);color:#fff}
 
-.top{background:radial-gradient(800px 320px at 80% 0,#0a7977,transparent 60%),linear-gradient(120deg,#031f21,#064f4e);color:#fff;text-align:center;padding:72px 0 100px;position:relative;overflow:hidden}
-.top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.035) 60px 61px)}
-.top .wrap{position:relative}
-.top h1{font-size:clamp(32px,6vw,58px);font-weight:900;line-height:1.5}
+.top{background:linear-gradient(120deg,#021416,#05403f);color:#fff;text-align:center;padding:84px 0 130px;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;width:560px;height:560px;right:-120px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(7,155,152,.55),transparent 65%);animation:drift 9s ease-in-out infinite}
+.top::after{content:"ADOR";position:absolute;left:50%;bottom:-.28em;transform:translateX(-50%);font-size:clamp(120px,26vw,300px);font-weight:900;line-height:1;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);direction:ltr;white-space:nowrap;pointer-events:none}
+.top .wrap{position:relative;z-index:1}
+.top small{display:block;color:#7ff0e6;letter-spacing:.35em;font-size:13px;direction:ltr;margin-bottom:10px}
+.top h1{font-size:clamp(34px,6.5vw,64px);font-weight:900;line-height:1.5}
 .top h1 em{font-style:normal;color:#35d1c5}
-.top i{display:block;width:72px;height:4px;background:var(--orange);margin:18px auto 0}
+.top p{color:#bfe6e2;margin-top:6px;font-size:clamp(15px,2.6vw,19px)}
+.top i{display:block;width:80px;height:4px;background:var(--orange);margin:22px auto 0;box-shadow:0 0 18px var(--orange)}
 
-.owners{margin-top:-56px;padding-bottom:84px;position:relative}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);padding:30px 18px;text-align:center;box-shadow:0 14px 40px rgba(5,46,48,.09);transition:transform .3s,box-shadow .3s,border-color .3s}
-.card:hover{transform:translateY(-6px);border-top-color:var(--orange);box-shadow:0 22px 50px rgba(5,46,48,.16)}
-.av{width:104px;height:104px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,var(--teal),var(--ink));color:#fff;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 0 0 5px #fff,0 0 0 8px rgba(242,139,50,.5)}
-.card h2{font-size:21px;color:var(--ink);font-weight:900;line-height:1.6}
+.owners{margin-top:-84px;padding-bottom:90px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+.card{position:relative;background:#fff;border:1px solid var(--line);padding:34px 18px 30px;text-align:center;box-shadow:0 16px 44px rgba(3,31,33,.1);overflow:hidden;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(3,31,33,.2)}
+.card::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--orange));transform:scaleX(.25);transform-origin:right;transition:transform .5s}
+.card:hover::before{transform:none}
+.card:not(.main)::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),rgba(7,155,152,.2),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:not(.main):hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+
+.av{width:108px;height:108px;border-radius:50%;margin:0 auto 20px;background:linear-gradient(135deg,var(--teal),var(--ink));color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900;box-shadow:0 0 0 5px #fff,0 0 0 8px rgba(242,139,50,.5);position:relative}
+.av svg{position:absolute;bottom:-4px;left:-4px;width:38px;height:38px;padding:8px;border-radius:50%;background:var(--orange);color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 0 0 3px #fff}
+.card h2{font-size:22px;color:var(--ink);font-weight:900;line-height:1.6}
 .card p{color:var(--soft);font-size:15px;margin-top:4px}
-.card.main{grid-column:1/-1;display:flex;align-items:center;gap:30px;text-align:start;padding:36px;border-top-color:var(--orange)}
-.card.main .av{width:140px;height:140px;font-size:42px;margin:0;flex:none}
-.card.main h2{font-size:32px}
-.card.main p{font-size:19px;color:#3c5a5a}
 
-.contact{background:var(--mist);text-align:center;padding:48px 0}
+.card.main{grid-column:1/-1;display:flex;align-items:center;gap:34px;text-align:start;padding:44px 40px;border:0;background:transparent}
+.card.main::before{content:"";position:absolute;inset:-70%;height:auto;background:conic-gradient(from 0deg,transparent 0 62%,var(--orange) 82%,var(--teal) 100%);transform:none;transform-origin:center;animation:spin 6s linear infinite}
+.card.main::after{content:"";position:absolute;inset:3px;background:#fff;z-index:0}
+.card.main .av{width:150px;height:150px;font-size:46px;margin:0;flex:none}
+.card.main .av svg{width:46px;height:46px;padding:10px}
+.card.main h2{font-size:clamp(28px,4vw,40px)}
+.card.main p{font-size:clamp(17px,2.4vw,21px);color:#3c5a5a}
+
+.contact{background:#fff;text-align:center;padding:52px 0;border-top:1px solid var(--line)}
 .contact p{color:var(--soft)}
-.contact a{display:inline-block;margin-top:6px;font-size:24px;font-weight:900;color:var(--teal);direction:ltr;letter-spacing:.04em}
+.contact a{display:inline-block;margin-top:6px;font-size:26px;font-weight:900;color:var(--teal);direction:ltr;letter-spacing:.04em;transition:.25s}
 .contact a:hover{color:var(--orange)}
-
-footer{background:#031f21;color:#fff;padding:28px 0;text-align:center}
+footer{background:var(--deep);color:#fff;padding:28px 0;text-align:center}
 footer strong{font-size:18px;letter-spacing:.14em;direction:ltr;display:inline-block}
 footer strong span{color:var(--orange)}
 footer p{font-size:13px;color:#a9cfcb}
 
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s,box-shadow .3s,border-color .3s}
+.js .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .js .rv.in{opacity:1;transform:none}
-.js .rv.in:hover{transform:translateY(-6px)}
-.grid .rv:nth-child(3){transition-delay:.08s,.08s,0s,0s}
-.grid .rv:nth-child(4){transition-delay:.16s,.16s,0s,0s}
-.grid .rv:nth-child(5){transition-delay:.24s,.24s,0s,0s}
+.js .rv.in:hover{transform:translateY(-8px)}
+.grid .rv:nth-child(3){transition-delay:.1s,.1s,0s}
+.grid .rv:nth-child(4){transition-delay:.2s,.2s,0s}
+.grid .rv:nth-child(5){transition-delay:.3s,.3s,0s}
 
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){
  .grid{grid-template-columns:1fr}
- .card.main{flex-direction:column;text-align:center;padding:30px 20px}
- .card.main h2{font-size:26px}
+ .card.main{flex-direction:column;text-align:center;padding:36px 20px;gap:20px}
+ .card.main .av{width:128px;height:128px;font-size:40px}
  .logo b{font-size:18px}
- .top{padding:56px 0 88px}
+ .top{padding:64px 0 120px}
 }
 @media(prefers-reduced-motion:reduce){
- *{transition-duration:.01ms!important}
+ *{animation-duration:.01ms!important;transition-duration:.01ms!important}
  .js .rv{opacity:1;transform:none}
 }
 </style>
@@ -92,7 +108,9 @@ footer p{font-size:13px;color:#a9cfcb}
 
 <section class="top">
   <div class="wrap">
+    <small>ADOR OWNERS</small>
     <h1>باکس مالکین <em>آدُر پارت</em></h1>
+    <p>مالکین و مدیران مجموعه</p>
     <i></i>
   </div>
 </section>
@@ -101,7 +119,7 @@ footer p{font-size:13px;color:#a9cfcb}
   <div class="wrap grid">
 
     <article class="card main rv">
-      <div class="av">ف چ</div>
+      <div class="av">ف چ<svg viewBox="0 0 24 24"><path d="M3 18h18l-2-9-5 4-2-7-2 7-5-4z"/></svg></div>
       <div>
         <h2>فرید چتریزه</h2>
         <p>مدیرعامل و مالک مجموعه</p>
@@ -109,25 +127,25 @@ footer p{font-size:13px;color:#a9cfcb}
     </article>
 
     <article class="card rv">
-      <div class="av">س چ</div>
+      <div class="av">س چ<svg viewBox="0 0 24 24"><path d="M12 3v18M16 7H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H8"/></svg></div>
       <h2>سامیا چتریزه</h2>
       <p>مدیر مالی و رئیس هیئت‌مدیره</p>
     </article>
 
     <article class="card rv">
-      <div class="av">م ش</div>
+      <div class="av">م ش<svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg></div>
       <h2>مهدی شادمان</h2>
       <p>مدیر فروش و فروشگاه مرکزی</p>
     </article>
 
     <article class="card rv">
-      <div class="av">ف چ</div>
+      <div class="av">ف چ<svg viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3"/></svg></div>
       <h2>فرامرز چتریزه</h2>
       <p>مدیریت ساختمان مرکزی</p>
     </article>
 
     <article class="card rv">
-      <div class="av">پ ع</div>
+      <div class="av">پ ع<svg viewBox="0 0 24 24"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></svg></div>
       <h2>پارسیان عدالت</h2>
       <p>تیم حقوقی مجموعه</p>
     </article>
@@ -158,6 +176,15 @@ footer p{font-size:13px;color:#a9cfcb}
     },{threshold:.15});
     els.forEach(function(e){io.observe(e)});
   }else{els.forEach(function(e){e.classList.add('in')})}
+
+  /* نور دنبال‌کننده روی کارت‌ها */
+  [].forEach.call(document.querySelectorAll('.card:not(.main)'),function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect();
+      c.style.setProperty('--x',(e.clientX-r.left)+'px');
+      c.style.setProperty('--y',(e.clientY-r.top)+'px');
+    });
+  });
 })();
 </script>
 </body>
